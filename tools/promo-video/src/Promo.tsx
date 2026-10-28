@@ -60,11 +60,11 @@ function Main({ lang, timing, recording }: Required<PromoProps>) {
         {[[290, 820, -8], [800, 760, 7], [300, 1330, 6], [790, 1380, -7]].map(([x, y, tilt], i) => (
           <Sticker key={i} id={PETS[i]} x={x} y={y} size={430} tilt={tilt} delay={i * BEAT} />
         ))}
-        <Caption text={t.home} y={190} size={lang === 'zh' ? 180 : 110} />
+        <Caption text={t.home} y={190} size={lang === 'zh' ? 180 : 130} />
       </Sequence>
       <Sequence from={at(2)} durationInFrames={BAR}>
         <MatchRow />
-        <Caption text={t.star} y={190} size={lang === 'zh' ? 180 : 110} />
+        <Caption text={t.star} y={190} size={lang === 'zh' ? 180 : 130} />
         <Sparkle x={150} y={170} size={110} delay={BEAT * 2} />
         <Sparkle x={940} y={420} size={90} delay={BEAT * 2 + 3} color={C.paper} />
         <Sparkle x={880} y={140} size={70} delay={BEAT * 3} />
@@ -193,11 +193,11 @@ function PhoneScenes({ lang, timing, clip, nice, great, amazing, wow, rush, mont
       </Sequence>
       <Sequence from={f(HIT.wow)} durationInFrames={BEAT * 2}>
         <CheerWord word="Wow!" y={20} size={200} />
-        <Caption text={t.dryer} y={235} size={lang === 'zh' ? 64 : 48} />
+        <Caption text={t.dryer} y={235} size={lang === 'zh' ? 64 : 58} />
       </Sequence>
       <Sequence from={f(HIT.rush)} durationInFrames={BEAT}><Caption text={t.rush} y={95} size={small} /></Sequence>
       <Sequence from={f(at(7))} durationInFrames={BAR}><Caption text={t.nonstop} y={95} size={small} /></Sequence>
-      <Sequence from={f(at(8))} durationInFrames={BAR}><Caption text={t.report} y={95} size={lang === 'zh' ? 88 : 70} /></Sequence>
+      <Sequence from={f(at(8))} durationInFrames={BAR}><Caption text={t.report} y={95} size={lang === 'zh' ? 88 : 62} /></Sequence>
     </>
   );
 }

@@ -17,6 +17,7 @@ export function Root() {
       <Composition id="PromoEn" component={Promo} durationInFrames={DURATION} fps={FPS} width={1080} height={1920} defaultProps={{ lang: 'en', recording: recording('en') }} calculateMetadata={withTiming} />
       {/* 封面用 30fps、1 帧的普通合成：Still 默认 1fps，录屏的帧号会被当成秒数 */}
       <Composition id="CoverZh" component={CoverStill} durationInFrames={1} fps={FPS} width={1080} height={1920} defaultProps={{ lang: 'zh', recording: recording('zh') }} calculateMetadata={withTiming} />
+      <Composition id="CoverEn" component={CoverStill} durationInFrames={1} fps={FPS} width={1080} height={1920} defaultProps={{ lang: 'en', recording: recording('en') }} calculateMetadata={withTiming} />
     </>
   );
 }

@@ -35,7 +35,7 @@ export function Caption({ text, y = 150, size = 112, delay = 0, color = C.paper,
     <div
       style={{
         position: 'absolute', left: 40, right: 40, top: y, textAlign: 'center', fontFamily: FONT, fontWeight: 900, fontSize: size,
-        lineHeight: 1.1, color, ...stroke(size * 0.16, edge), textShadow: `0 ${size * 0.08}px 0 ${edge}`,
+        lineHeight: 1.1, whiteSpace: 'pre-line', color, ...stroke(size * 0.16, edge), textShadow: `0 ${size * 0.08}px 0 ${edge}`,
         transform: `scale(${interpolate(pop, [0, 1], [0.4, 1])}) rotate(${interpolate(pop, [0, 1], [-6, -2])}deg)`, opacity: Math.min(1, pop * 3),
       }}
     >

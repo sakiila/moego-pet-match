@@ -26,8 +26,9 @@ export function Cover({ lang, timing, recording }: { lang: Lang; timing: Timing;
       </div>
       <Caption text={t.tagline[0]} y={240} size={tagline} delay={SETTLED} />
       <Caption text={t.tagline[1]} y={240 + tagline * 1.2} size={tagline} delay={SETTLED} />
-      <Sparkle x={110} y={250} size={110} delay={SETTLED} />
-      <Sparkle x={975} y={430} size={90} delay={SETTLED} color={C.paper} />
+      {/* 英文口号更宽更矮，星星挪到两侧空白处，避免压字 */}
+      <Sparkle x={lang === 'zh' ? 110 : 70} y={lang === 'zh' ? 250 : 400} size={lang === 'zh' ? 110 : 90} delay={SETTLED} />
+      <Sparkle x={lang === 'zh' ? 975 : 1010} y={lang === 'zh' ? 430 : 470} size={90} delay={SETTLED} color={C.paper} />
 
       {/* 手机缩小斜放在口号与底部信息之间（约 y 650–1540）；Phone 自身按整幅画面定位，外层整体缩放 */}
       <AbsoluteFill style={{ transform: 'translateY(145px) scale(0.6) rotate(-5deg)', transformOrigin: '50% 40%' }}>
@@ -41,7 +42,7 @@ export function Cover({ lang, timing, recording }: { lang: Lang; timing: Timing;
       ))}
 
       <div style={{ position: 'absolute', left: 0, right: 0, top: 1660, textAlign: 'center' }}>
-        <span style={{ display: 'inline-block', padding: '20px 44px', borderRadius: 999, background: C.ink, color: C.paper, fontWeight: 900, fontSize: 60 }}>
+        <span style={{ display: 'inline-block', padding: '20px 44px', borderRadius: 999, background: C.ink, color: C.paper, fontWeight: 900, fontSize: lang === 'zh' ? 60 : 50, whiteSpace: 'nowrap' }}>
           {t.title} · {t.subtitle}
         </span>
       </div>
