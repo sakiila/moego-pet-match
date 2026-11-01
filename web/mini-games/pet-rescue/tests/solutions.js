@@ -25,15 +25,16 @@ export const SOLUTIONS = [
 
 // The longer defense exposes open bottoms: tuck hanging shelters against the
 // platform sides instead of relying on the countdown to beat the swarm.
-function shelterFeet(points, left, right, y) {
-  return [{ x: left, y }, ...points.slice(1, -1), { x: right, y }];
+// Feet sit away from win/lose tipping points so x86 and ARM float results agree.
+function shelterFeet(points, left, right, y, leftY = y) {
+  return [{ x: left, y: leftY }, ...points.slice(1, -1), { x: right, y }];
 }
 for (const [level, feet] of [
-  [5, [[163, 227, 450], [159, 231, 450]]],
-  [7, [[147, 243, 450], [147, 243, 454]]],
+  [5, [[163, 227, 450], [157, 233, 454]]],
+  [7, [[147, 243, 450], [145, 243, 450, 456]]],
   [9, [[159, 231, 500], [155, 235, 466]]],
   [10, [[155, 235, 540], [153, 237, 520]]],
 ]) {
   const shape = SOLUTIONS[level][0];
-  SOLUTIONS[level] = feet.map(([left, right, y]) => shelterFeet(shape, left, right, y));
+  SOLUTIONS[level] = feet.map(([left, right, y, leftY]) => shelterFeet(shape, left, right, y, leftY));
 }
