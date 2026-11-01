@@ -1,0 +1,133 @@
+.book {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border-radius: var(--radius-lg);
+  background: var(--color-brand-soft);
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.title {
+  margin: 0;
+  font-size: var(--text-lg);
+}
+
+.count {
+  font-size: var(--text-sm);
+  color: var(--fg-muted);
+}
+
+.choices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+.choice {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: var(--paw-choice-height);
+  padding: var(--space-1) var(--space-2);
+  border: var(--stroke) solid transparent;
+  border-radius: var(--radius-md);
+  background: var(--card);
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-bold);
+  text-align: left;
+  color: var(--fg);
+  cursor: pointer;
+}
+
+.choice[aria-pressed='true'] {
+  border-color: var(--color-brand);
+}
+
+.choice:disabled {
+  cursor: progress;
+}
+
+.choice > span {
+  flex: 1;
+  min-width: 0;
+}
+
+.recent {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--card);
+}
+
+.entry {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.entry + .entry {
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--line);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.sender {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.message {
+  flex: 1;
+  min-width: 0;
+  font-size: var(--text-sm);
+}
+
+.reply {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin: 0 0 0 calc(36px + var(--space-2));
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-pill);
+  background: var(--panel);
+  font-size: var(--text-xs);
+  color: var(--fg-muted);
+}
+
+.link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: var(--touch-target);
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: var(--weight-bold);
+  color: var(--color-brand);
+  cursor: pointer;
+}
+
+.note,
+.error {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--fg-muted);
+}
+
+.error {
+  color: var(--color-danger);
+}

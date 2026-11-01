@@ -8,6 +8,7 @@ import { memoryStore } from '../src/storage/objectStore.ts';
 import { DiskCache } from '../src/storage/diskCache.ts';
 import { freshDatabase } from './helpers.ts';
 import { purgeSocialMedia } from '../src/social/media.ts';
+import type { CommunityOptions } from '../src/social/community.ts';
 
 describe('社交服务：真实会话、媒体隔离与事务', () => {
   let ctx: Awaited<ReturnType<typeof freshDatabase>>;
@@ -71,13 +72,32 @@ describe('社交服务：真实会话、媒体隔离与事务', () => {
     return { input, view: result.json() };
   }
   it('功能默认关闭；开启后内容和照片均要求真实会话', async () => {
-    expect((await ctx.app.inject('/api/social/config')).json()).toEqual({ enabled: false });
+    expect((await ctx.app.inject('/api/social/config')).json()).toEqual({ enabled: false, community: false, communityAll: false });
     expect((await ctx.app.inject('/api/social/posts')).statusCode).toBe(404);
     expect((await app.inject('/api/social/posts')).statusCode).toBe(401);
     expect((await app.inject(`/img/social/${randomUUID()}`)).statusCode).toBe(401);
     const session = await app.inject({ url: '/api/social/session', headers: auth(bob) });
     expect(session.json()).toMatchObject({ viewer: { id: owner }, canModerate: true });
     expect(session.headers['cache-control']).toContain('no-store');
+  });
+  it('改版开关按登录玩家返回：关闭、预览名单、全员开放', async () => {
+    const config = async (community: CommunityOptions, token?: string) => {
+      const scoped = buildApp({ pool: ctx.pool, social: { publicOrigin: 'http://localhost', adminIds: [], startWorker: false, community } });
+      try {
+        const result = await scoped.inject({ url: '/api/social/config', headers: token ? auth(token) : {} });
+        expect(result.headers['cache-control']).toContain('no-store');
+        return result.json();
+      } finally {
+        await scoped.close();
+      }
+    };
+    expect((await app.inject({ url: '/api/social/config', headers: auth(bob) })).json()).toEqual({ enabled: true, community: false, communityAll: false });
+    expect(await config({ mode: 'off', previewIds: [owner] }, bob)).toEqual({ enabled: true, community: false, communityAll: false });
+    expect(await config({ mode: 'preview', previewIds: [owner] }, bob)).toEqual({ enabled: true, community: true, communityAll: false });
+    expect(await config({ mode: 'preview', previewIds: [owner] }, alice)).toEqual({ enabled: true, community: false, communityAll: false });
+    expect(await config({ mode: 'preview', previewIds: [owner] })).toEqual({ enabled: true, community: false, communityAll: false });
+    expect(await config({ mode: 'on', previewIds: [] }, alice)).toEqual({ enabled: true, community: true, communityAll: true });
+    expect(await config({ mode: 'on', previewIds: [] })).toEqual({ enabled: true, community: false, communityAll: true });
   });
   it('照片重编码、去除元数据；未发布照片只对上传者开放', async () => {
     const result = await upload();

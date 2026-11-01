@@ -1,0 +1,74 @@
+.card {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--card);
+}
+
+.card[data-state='locked'] .text {
+  opacity: var(--salon-locked-opacity);
+}
+
+.text {
+  display: grid;
+  flex: 1;
+  gap: 2px;
+  min-width: 0;
+}
+
+.title {
+  font-size: var(--text-md);
+}
+
+.description {
+  font-size: var(--text-sm);
+  line-height: 1.35;
+  color: var(--fg-muted);
+}
+
+.tag,
+.buy {
+  display: flex;
+  flex: 0 1 auto;
+  max-width: 42%;
+  text-align: center;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  min-width: 96px;
+  min-height: var(--touch-target);
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-md);
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-bold);
+}
+
+.tag {
+  padding-block: var(--space-1);
+  background: var(--panel);
+  color: var(--fg-muted);
+}
+
+.buy {
+  border: 0;
+  background: var(--color-brand);
+  box-shadow: var(--shadow-offset);
+  color: var(--color-paper);
+  cursor: pointer;
+}
+
+.buy:disabled {
+  background: var(--panel);
+  box-shadow: none;
+  color: var(--fg-muted);
+  cursor: not-allowed;
+}
+
+.buy:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}

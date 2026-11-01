@@ -14,11 +14,12 @@ export interface PlayerMenuProps {
   defaultOpen?: boolean;
   equippedTitle?: AchievementId | null;
   onTitles?: () => void;
+  onSettings?: () => void;
   /** 排在「我的称号」之前的页面专属选项，如动态墙的「我的动态」。 */
   actions?: { icon: IconName; label: string; onClick: () => void }[];
 }
 
-export function PlayerMenu({ name, userId, avatarSrc, onClockOut, defaultOpen = false, equippedTitle, onTitles, actions = [] }: PlayerMenuProps) {
+export function PlayerMenu({ name, userId, avatarSrc, onClockOut, defaultOpen = false, equippedTitle, onTitles, onSettings, actions = [] }: PlayerMenuProps) {
   const { t } = useI18n();
   const [open, setOpen] = useState(defaultOpen);
   const root = useRef<HTMLSpanElement>(null);
@@ -69,6 +70,7 @@ export function PlayerMenu({ name, userId, avatarSrc, onClockOut, defaultOpen = 
             </button>
           ))}
           {onTitles && <button type="button" className={styles.action} onClick={() => { setOpen(false); onTitles(); }} data-testid="my-titles"><Icon name="my-titles" size={24} />{t('achievement.my_titles')}</button>}
+          {onSettings && <button type="button" className={styles.action} onClick={() => { setOpen(false); onSettings(); }} data-testid="player-settings"><Icon name="settings" size={24} />{t('home.settings')}</button>}
           {onClockOut && <button
             type="button"
             className={styles.action}

@@ -20,6 +20,8 @@ export interface PetDetailOverlayProps {
   aboveSheet?: boolean;
   allowRemoval?: boolean;
   openPaws?: boolean;
+  /** 社交为主改版：任何上架宠物的爪印簿都可查看与留言，不再要求先收集。 */
+  community?: boolean;
 }
 
 /** 图鉴、报告与我的宠物共用的详情卡：把宠物编号换成经 /img 代理的图片地址；自家宠物可从这里申请移除（申请弹层叠在卡片上方，卡片保持不动）。 */
@@ -27,10 +29,10 @@ export function PetDetailOverlay(props: PetDetailOverlayProps) {
   return props.pet ? <OpenPetDetail key={`${props.playerId}:${props.pet.petId}`} {...props} pet={props.pet} /> : null;
 }
 
-function OpenPetDetail({ pet, playerId, onClose, onRetry, onOpenShop, onRemovalSubmitted, aboveSheet, allowRemoval = true, openPaws = false }: PetDetailOverlayProps & { pet: OpenPet }) {
+function OpenPetDetail({ pet, playerId, onClose, onRetry, onOpenShop, onRemovalSubmitted, aboveSheet, allowRemoval = true, openPaws = false, community = false }: PetDetailOverlayProps & { pet: OpenPet }) {
   const removal = useDeletionRequest(playerId, onRemovalSubmitted);
   const detail = pet.state.kind === 'ready' ? pet.state.detail : null;
-  const eligible = !!detail && (detail.own || detail.collected);
+  const eligible = !!detail && (community || detail.own || detail.collected);
   const paws = usePawBook(pet.petId, playerId, eligible);
   const [pawOpen, setPawOpen] = useState(false);
   const [cardReady, setCardReady] = useState(false);

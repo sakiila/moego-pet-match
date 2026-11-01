@@ -1,0 +1,192 @@
+.summary {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.sign {
+  display: grid;
+  justify-self: center;
+  justify-items: center;
+  gap: var(--space-1);
+  padding: var(--space-3) var(--space-6);
+  border: var(--stroke) solid var(--salon-sign-ink);
+  border-radius: var(--radius-md);
+  background: var(--salon-sign-wood);
+  box-shadow: var(--shadow-offset);
+  color: var(--salon-sign-ink);
+}
+
+.sign strong {
+  font-size: var(--text-xl);
+}
+
+.sign span {
+  padding: 2px var(--space-3);
+  border-radius: var(--radius-pill);
+  background: var(--card);
+  font-weight: var(--weight-bold);
+}
+
+.receipt {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--card);
+}
+
+.label {
+  font-weight: var(--weight-bold);
+}
+
+.total {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-xl);
+  font-weight: var(--weight-bold);
+  color: var(--color-brand);
+  font-variant-numeric: tabular-nums;
+}
+
+.rows {
+  display: grid;
+  gap: var(--space-1);
+  width: 100%;
+  margin: 0;
+}
+
+.rows > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  background: var(--panel);
+}
+
+.rows dt {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.rows dd {
+  margin: 0;
+  font-weight: var(--weight-bold);
+  color: var(--color-brand);
+}
+
+.pets {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.petsTitle {
+  margin: 0;
+  font-size: var(--text-md);
+  text-align: center;
+}
+
+.pets ul {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pets li {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  padding: var(--space-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--card);
+}
+
+.pets img {
+  width: 72px;
+  height: 72px;
+  object-fit: contain;
+}
+
+.newBadge {
+  position: absolute;
+  top: var(--space-1);
+  right: var(--space-1);
+  padding: 0 var(--space-1);
+  border-radius: var(--radius-pill);
+  background: var(--color-brand);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-bold);
+  color: var(--color-paper);
+}
+
+.petName {
+  max-width: 100%;
+  overflow: hidden;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-bold);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.note {
+  margin: 0;
+  text-align: center;
+  color: var(--fg-muted);
+}
+
+.actions {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.stars {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-2);
+}
+
+.star {
+  width: 48px;
+  height: 48px;
+  background: var(--salon-star-off);
+  clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+}
+
+.star:nth-child(2) {
+  width: 60px;
+  height: 60px;
+  margin-top: calc(-1 * var(--space-2));
+}
+
+.star[data-reached] {
+  background: var(--salon-perfect);
+  animation: star-pop 500ms ease-out backwards;
+  animation-delay: calc(200ms + var(--i) * 250ms);
+}
+
+.bonus {
+  padding: 2px var(--space-3);
+  border-radius: var(--radius-pill);
+  background: var(--salon-vip-bg);
+  font-weight: var(--weight-bold);
+  color: var(--salon-sign-ink);
+}
+
+@keyframes star-pop {
+  from { transform: scale(2) rotate(-40deg); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .star[data-reached] { animation: none; }
+}
+

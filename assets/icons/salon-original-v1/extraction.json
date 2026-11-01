@@ -1,0 +1,261 @@
+{
+  "source_sha256": "8b1e4a33e9dba7f39731180f40593714b2d6815156a84ded488d5a516718bbef",
+  "source_dimensions": [
+    1774,
+    887
+  ],
+  "assets": [
+    {
+      "id": "salon-bath",
+      "crop": [
+        45,
+        33,
+        287,
+        266
+      ],
+      "size": [
+        230,
+        195
+      ],
+      "opaque_rgb_identical_pixels": 26149
+    },
+    {
+      "id": "salon-dryer",
+      "crop": [
+        357,
+        33,
+        592,
+        266
+      ],
+      "size": [
+        223,
+        219
+      ],
+      "opaque_rgb_identical_pixels": 17733
+    },
+    {
+      "id": "salon-trim",
+      "crop": [
+        619,
+        33,
+        865,
+        266
+      ],
+      "size": [
+        234,
+        218
+      ],
+      "opaque_rgb_identical_pixels": 26389
+    },
+    {
+      "id": "salon-accessory-box",
+      "crop": [
+        923,
+        33,
+        1144,
+        266
+      ],
+      "size": [
+        210,
+        195
+      ],
+      "opaque_rgb_identical_pixels": 29931
+    },
+    {
+      "id": "salon-bench",
+      "crop": [
+        1198,
+        33,
+        1452,
+        266
+      ],
+      "size": [
+        244,
+        149
+      ],
+      "opaque_rgb_identical_pixels": 24425
+    },
+    {
+      "id": "salon-tip-jar",
+      "crop": [
+        1515,
+        33,
+        1714,
+        266
+      ],
+      "size": [
+        187,
+        187
+      ],
+      "opaque_rgb_identical_pixels": 27189
+    },
+    {
+      "id": "salon-calendar",
+      "crop": [
+        63,
+        338,
+        260,
+        545
+      ],
+      "size": [
+        185,
+        190
+      ],
+      "opaque_rgb_identical_pixels": 31609
+    },
+    {
+      "id": "salon-style-round",
+      "crop": [
+        325,
+        338,
+        576,
+        545
+      ],
+      "size": [
+        239,
+        187
+      ],
+      "opaque_rgb_identical_pixels": 31661
+    },
+    {
+      "id": "salon-style-square",
+      "crop": [
+        631,
+        338,
+        844,
+        545
+      ],
+      "size": [
+        202,
+        172
+      ],
+      "opaque_rgb_identical_pixels": 30158
+    },
+    {
+      "id": "salon-style-lion",
+      "crop": [
+        906,
+        338,
+        1162,
+        545
+      ],
+      "size": [
+        245,
+        196
+      ],
+      "opaque_rgb_identical_pixels": 34600
+    },
+    {
+      "id": "salon-bow",
+      "crop": [
+        1207,
+        338,
+        1434,
+        545
+      ],
+      "size": [
+        215,
+        150
+      ],
+      "opaque_rgb_identical_pixels": 17548
+    },
+    {
+      "id": "salon-scarf",
+      "crop": [
+        1499,
+        338,
+        1731,
+        545
+      ],
+      "size": [
+        220,
+        174
+      ],
+      "opaque_rgb_identical_pixels": 23442
+    },
+    {
+      "id": "salon-spa",
+      "crop": [
+        71,
+        605,
+        283,
+        808
+      ],
+      "size": [
+        200,
+        189
+      ],
+      "opaque_rgb_identical_pixels": 21428
+    },
+    {
+      "id": "salon-lock",
+      "crop": [
+        376,
+        605,
+        521,
+        808
+      ],
+      "size": [
+        135,
+        161
+      ],
+      "opaque_rgb_identical_pixels": 17222
+    },
+    {
+      "id": "salon-pause",
+      "crop": [
+        638,
+        605,
+        825,
+        808
+      ],
+      "size": [
+        176,
+        177
+      ],
+      "opaque_rgb_identical_pixels": 23685
+    },
+    {
+      "id": "salon-good",
+      "crop": [
+        916,
+        605,
+        1111,
+        808
+      ],
+      "size": [
+        183,
+        183
+      ],
+      "opaque_rgb_identical_pixels": 20337
+    },
+    {
+      "id": "salon-guests",
+      "crop": [
+        1183,
+        605,
+        1456,
+        808
+      ],
+      "size": [
+        262,
+        143
+      ],
+      "opaque_rgb_identical_pixels": 26985
+    },
+    {
+      "id": "salon-stopwatch",
+      "crop": [
+        1525,
+        605,
+        1719,
+        808
+      ],
+      "size": [
+        183,
+        193
+      ],
+      "opaque_rgb_identical_pixels": 22540
+    }
+  ]
+}

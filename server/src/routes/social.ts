@@ -16,6 +16,7 @@ import {
 } from '../social/write.ts';
 import { SOCIAL_MAX_BYTES, stagePhoto, visibleMedia } from '../social/media.ts';
 import { SocialError } from '../social/types.ts';
+import { communityEnabledFor } from '../social/community.ts';
 import { REACTION_KINDS } from '../../../web/src/social/model.ts';
 
 const idSchema = z.string().uuid();
@@ -34,6 +35,8 @@ const commentInput = z
 const pageInput = z
   .object({
     scope: z.enum(['all', 'mine']).default('all'),
+    /** 只看关联某只宠物的动态（宠物主页）。 */
+    pet: z.string().min(1).max(120).optional(),
     source: z.enum(['native', 'slack']).optional(),
     cursor: z.string().max(400).optional(),
     limit: z.coerce.number().int().min(1).max(50).optional(),
@@ -45,7 +48,13 @@ export const socialRoutes: FastifyPluginAsync<AppDeps> = async (
   app,
   { pool, social, images, now = () => new Date() },
 ) => {
-  app.get('/api/social/config', async () => ({ enabled: !!social }));
+  app.get('/api/social/config', async (request, reply) => {
+    if (!social) return { enabled: false, community: false, communityAll: false };
+    reply.header('cache-control', 'private, no-store');
+    const actor = !social.community || social.community.mode === 'off' ? null : await sessionPlayer(pool, sessionToken(request));
+    // communityAll：全员开放时登录前的说明页也按改版规则展示；不涉及任何个人信息。
+    return { enabled: true, community: communityEnabledFor(social.community, actor), communityAll: social.community?.mode === 'on' };
+  });
   if (!social) return;
   const user = async (request: FastifyRequest, reply: FastifyReply) => {
     reply.header('cache-control', 'private, no-store');

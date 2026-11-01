@@ -16,6 +16,18 @@ PET_SOCIAL_PUBLIC_ORIGIN=https://star.baobo.me
 
 只开 PET_SOCIAL_ENABLED 时，原生动态可用，Slack 同步不运行。关闭正式开关时首页不开放入口；独立开发预览 /dev/social 和陈列页使用虚构数据，不连接真实接口。
 
+## 社交为主改版开关（2026-10-30）
+
+改版把局外改为底部三栏「社区 / 一起玩 / 我家」，方案见 [社交为主改版](../design/reviews/2026-10-30-social-first/PROPOSAL.md)。默认关闭，只在 PET_SOCIAL_ENABLED 开启时生效：
+
+```dotenv
+# off（默认，未知取值同样按关闭）/ preview（只对名单开放）/ on（全员）
+PET_COMMUNITY_MODE=preview
+PET_COMMUNITY_PREVIEW_IDS=U03FPQWGTN2
+```
+
+服务端按登录玩家判断，随 `/api/social/config` 返回 `community`；未登录一律视为关闭。关闭时首页与现行规则不变。
+
 ## 发布顺序
 
 需先得到用户明确的上线指令，不能把本文件当作授权：

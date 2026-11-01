@@ -19,7 +19,8 @@ export function SocialPhotoViewer({
   /** 关闭回到打开大图的页面。 */
   onClose: () => void;
   /** 品牌栏「回门店」直接回游戏首页。 */
-  onHome: () => void;
+  /** 不传时（社交为主改版）不显示「回门店」。 */
+  onHome?: () => void;
 }) {
   const { t, locale } = useI18n();
   const [index, setIndex] = useState(Math.min(initialIndex, post.photos.length - 1));
@@ -54,10 +55,12 @@ export function SocialPhotoViewer({
           <img src={logo} alt="MoeGo" width={120} height={32} />
         </span>
         <span className={styles.utility}>
-          <button type="button" className={styles.viewerHome} onClick={onHome}>
-            <Icon name="back-to-shop" size={22} />
-            {t('social.back_shop')}
-          </button>
+          {onHome && (
+            <button type="button" className={styles.viewerHome} onClick={onHome}>
+              <Icon name="back-to-shop" size={22} />
+              {t('social.back_shop')}
+            </button>
+          )}
           <a
             className={styles.iconButton}
             href={photo.src}

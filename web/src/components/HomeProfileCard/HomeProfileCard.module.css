@@ -1,0 +1,43 @@
+.card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border: var(--achievement-chip-stroke) solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--card);
+}
+
+.body {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.name {
+  max-width: 100%;
+  line-height: var(--profile-name-line);
+  overflow: hidden;
+  font-size: var(--text-lg);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.title {
+  max-width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.title:disabled {
+  cursor: default;
+}
+
+.title:focus-visible {
+  outline: var(--stroke) solid var(--accent);
+  outline-offset: var(--space-1);
+}

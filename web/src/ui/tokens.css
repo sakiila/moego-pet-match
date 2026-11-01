@@ -437,6 +437,106 @@
   --nav-tile-my-pets-scale: 1.24;
   --nav-tile-back-to-shop-scale: 0.80;
 
+  /* 社交为主改版底部三栏（图稿 social-first-tab-icons-v1）：图标两态共用画布，宽度即视觉宽度。 */
+  --tab-bar-height: 60px;
+  --tab-icon-size: 40px;
+  --tab-badge-size: 18px;
+  --tab-bar-max-width: 480px;
+
+  /* 社区首屏：今日来串门、全部毛孩子横排、认识一下。 */
+  --star-sticker-size: 112px;
+  --star-border-width: 1px;
+  --strip-avatar-size: 64px;
+  --strip-item-width: 72px;
+  --meet-sticker-size: 60px;
+  --meet-card-bg: #fff7ef;
+  --community-title-size: 30px;
+  /* 宠物主页与全部毛孩子（图稿 social-first-pet-profile-v2）。 */
+  --pet-hero-size: 168px;
+  --pet-thumb-radius: var(--radius-md);
+  --pet-card-teaser-size: 64px;
+  --pet-directory-sticker: 72px;
+  /* 我家（图稿 social-first-myhome-v2 / -nopet-v2）。 */
+  --home-pet-card-height: 128px;
+  --home-pet-sticker: 84px;
+  --home-album-sticker: 52px;
+  --home-row-avatar: 36px;
+  /* 一起玩（图稿 social-first-play-v2）：游戏卡遮阳篷与「更多小游戏」。 */
+  --game-awning-height: 44px;
+  --game-awning-stripe: 36px;
+  --game-card-min-height: 220px;
+  /* 毛孩子美容台（图稿 salon-day / summary / shop v2）。 */
+  --salon-station-min-height: 196px;
+  --salon-station-sticker: 92px;
+  --salon-seat-sticker: 64px;
+  --salon-step-icon: 18px;
+  --salon-bath-bg: #e6f4ff;
+  --salon-dry-bg: #fff0e8;
+  --salon-trim-bg: #fff7ec;
+  --salon-hold-fill: #3aa0f0;
+  --salon-done-fill: var(--color-success);
+  --salon-patience-ok: var(--color-success);
+  --salon-patience-low: var(--color-danger);
+  --salon-patience-mid: #f2b630;
+  --salon-locked-opacity: 0.55;
+  /* 第二轮（图稿 salon-day-v3、salon-fun-v1）：圆环进度、完美区、小脾气与动效。 */
+  --salon-guest-ring-lg: 104px;
+  --salon-guest-ring-sm: 72px;
+  /* 工位右上角服务单占的宽度：客人贴纸向左让出这一段。 */
+  --salon-ticket-room: 28px;
+  --salon-ring-track: rgb(31 34 39 / 0.08);
+  --salon-perfect: #ffc83d;
+  --salon-trait-ink: #ffffff;
+  --salon-trait-hasty: #ef5a3c;
+  --salon-trait-clean: #3aa0f0;
+  --salon-trait-regular: #e8577e;
+  --salon-bubble-edge: rgb(58 160 240 / 0.7);
+  --salon-bubble-fill: rgb(255 255 255 / 0.65);
+  --salon-spa-edge: rgb(150 110 220 / 0.7);
+  --salon-wind: rgb(58 160 240 / 0.55);
+  --salon-combo: #ff7a1a;
+  --salon-bubble-cover: rgb(230 244 255 / 0.82);
+  --salon-blocked-bg: rgb(31 34 39 / 0.72);
+  --salon-vip-bg: #fff6d8;
+  --salon-storm: #3b3f47;
+  --salon-rain: #5b7fa6;
+  --salon-star-off: #d9dde3;
+  --salon-sign-wood: #c98a52;
+  --salon-sign-ink: #4a2c16;
+  /* 3D 等距小店原型（图稿 salon-3d-v5）：场景材质色，由 Canvas 读取。 */
+  --salon3d-floor: #e2b27c;
+  --salon3d-floor-line: #c9965f;
+  --salon3d-wall: #fbf1e2;
+  --salon3d-wainscot: #d9a46c;
+  --salon3d-wood: #c98a52;
+  --salon3d-wood-light: #e8c191;
+  --salon3d-tub: #4f9be6;
+  --salon3d-tub-rim: #ffffff;
+  --salon3d-water: #bfe3ff;
+  --salon3d-dryer: #ff8a2b;
+  --salon3d-metal: #9aa3ad;
+  --salon3d-mat-dry: #ffd36b;
+  --salon3d-trim: #f59bb5;
+  --salon3d-stool: #f07aa0;
+  --salon3d-accessory-mat: #8fd3b0;
+  --salon3d-bow-a: #f272a0;
+  --salon3d-bow-b: #4f7be6;
+  --salon3d-bow-c: #e8504a;
+  --salon3d-cushion: #f3e6d2;
+  --salon3d-vip: #ffd24a;
+  --salon3d-leaf: #6dbb5a;
+  --salon3d-pot: #ffffff;
+  --salon3d-bubble: #e8f6ff;
+  --salon3d-wind: #7cc8ff;
+  --salon3d-target: #ffb547;
+  --salon3d-shadow: #6b4a2a;
+  --salon3d-sky: #fff8ee;
+  --salon3d-light: #fff3df;
+  --salon3d-tag-shadow: 0 2px 6px rgb(74 44 22 / 0.18);
+  --salon3d-tag-ring-lg: 56px;
+  --salon3d-tag-ring-sm: 38px;
+  --salon3d-bar-button: 44px;
+
   /* 玩家永久点赞：浅橙行与头像旁的紧凑入口，采用确认稿的举爪原图。 */
   --player-likes-paper: #fff0e4;
   --player-likes-line: #ffc595;
@@ -702,3 +802,59 @@
 [data-theme='fish'] {
   --cheer-shadow: drop-shadow(0 3px 0 #a63c10) drop-shadow(0 5px 5px rgb(6 24 44 / 0.45));
 }
+
+/* 一笔护崽：独立花园配色与接入外壳。 */
+:root {
+  --rescue-paper: #fbf5e9;
+  --rescue-ink: #51372b;
+  --rescue-header-height: 56px;
+  --rescue-page-width: 480px;
+  --rescue-landscape-width: 900px;
+  --rescue-line: #d7b998;
+  --rescue-accent: #ef8a35;
+  --rescue-control-border: 1.5px;
+  --rescue-focus-width: 3px;
+  --rescue-title-underline: 4px;
+  --rescue-title-size: 24px;
+  --rescue-card-art-height: 100px;
+  --rescue-card-pet-size: 76px;
+  --rescue-card-bee-size: 28px;
+}
+
+/* 一起玩 · 海报游戏卡：无文字插画 + 真实文字和操作。 */
+:root {
+  --game-poster-paper: #fff9ee;
+  --game-poster-muted: #676b73;
+  --game-poster-copy-width: 80%;
+  --game-poster-custom-copy-width: 100%;
+  --game-poster-copy-overlap: 72px;
+  --game-poster-copy-wash: linear-gradient(180deg, rgb(255 249 238 / 80%), rgb(255 249 238 / 50%) 30%, transparent 55%);
+  --game-poster-title-line: 1.15;
+  --game-poster-copy-line: 1.4;
+  --game-poster-title-spacing: -0.035em;
+  --game-poster-action-min: 104px;
+  --game-poster-action-max: 160px;
+  --game-poster-action-shadow: 0 3px 0 var(--color-ink);
+  --salon-poster-pet-left: 10%;
+  --salon-poster-pet-top: 30%;
+  --salon-poster-pet-width: 44%;
+  --salon-poster-pet-baseline: 92%;
+  --salon-poster-pet-mask: linear-gradient(180deg, #000 85%, transparent 95%);
+  --salon-poster-foam-mask: linear-gradient(180deg, transparent 80%, #000 86%);
+  --salon-poster-foam-width: 56%;
+  --shop-poster-pet-left: 58%;
+  --shop-poster-pet-top: 41%;
+  --shop-poster-pet-width: 42%;
+  --shop-poster-pet-baseline: 95%;
+}
+
+:root {
+  --planet-page-width: 480px;
+  --planet-wordmark-hero-width: 340px;
+  --planet-wordmark-compact-width: 156px;
+  --planet-background-top: 122px;
+  --planet-login-overlap: clamp(144px, 40vw, 192px);
+  --planet-login-shadow: 0 8px 32px rgb(91 63 29 / 10%);
+}
+
+:root { --profile-name-line: 1.2; }

@@ -1,12 +1,15 @@
 import type { PoolClient } from 'pg';
 import type { Pool } from '../db/pool.ts';
 import { z } from 'zod';
+import type { CommunityOptions } from './community.ts';
 
 export type SocialDb = Pool | PoolClient;
 export interface SocialOptions {
   publicOrigin: string;
   adminIds: string[];
   startWorker?: boolean;
+  /** 社交为主改版开关；缺省视为关闭。 */
+  community?: CommunityOptions;
   sync?: { teamId: string; channelId: string; token: string; fetchImpl?: typeof fetch; requestGapMs?: number };
 }
 export class SocialError extends Error {

@@ -18,8 +18,10 @@ ROOT = HERE.parents[2]
 OUT = ROOT / 'web/src/ui/icons'
 WIDTHS = [32, 48, 72, 96, 144, 192, 288]
 PLAN = json.loads((HERE / 'extraction-plan.json').read_text())
-EXTRA_GROUPS = ['11-supplement', '12-prep-gestures', '13-collection-titles', '14-collection-title-avatars', '15-collection-title-showcase', '16-board-frontdesk', '17-player-likes', '18-pet-paw-book', '19-pet-social', '20-catdog-week', '21-halloween']
+EXTRA_GROUPS = ['11-supplement', '12-prep-gestures', '13-collection-titles', '14-collection-title-avatars', '15-collection-title-showcase', '16-board-frontdesk', '17-player-likes', '18-pet-paw-book', '19-pet-social', '20-catdog-week', '21-halloween', '22-social-tabs', '23-salon']
 WIDE_GROUPS = {'12-prep-gestures'}
+# 选中态与未选中态共用同一窗口，导出不按可见范围裁切，两态尺寸与位置一致
+KEEP_CANVAS_GROUPS = {'22-social-tabs'}
 WIDE_ASSETS = {'rush-clip', 'closing-sign-zh', 'closing-sign-en', 'closing-sign-zh-hd-v2', 'paw-expand', 'paw-entry-arrow'}
 
 
@@ -60,7 +62,7 @@ def main() -> None:
                 for old in png.glob(f"{asset['id']}@*.png"):
                     old.unlink()
             master = Image.open(HERE / 'masters' / group_id / f"{asset['id']}.png").convert('RGBA')
-            bbox = master.getbbox()
+            bbox = (0, 0, master.width, master.height) if group_id in KEEP_CANVAS_GROUPS else master.getbbox()
             if asset['id'] in {'closing-sign-zh-hd-v2', 'title-hotpot-showcase'}:
                 # 透明生成稿只忽略轮廓外极淡的孤立噪点，保留抗锯齿边缘。
                 bbox = master.getchannel('A').point(lambda a: 255 if a > 8 else 0).getbbox()

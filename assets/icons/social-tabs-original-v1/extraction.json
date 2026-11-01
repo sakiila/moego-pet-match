@@ -1,0 +1,93 @@
+{
+  "source_sha256": "5a4da17959c6f4d29a953af4d5e6277c139440b1d2c5703f7b14cac4542d8f48",
+  "source_dimensions": [
+    1536,
+    1024
+  ],
+  "assets": [
+    {
+      "id": "tab-community",
+      "crop": [
+        78,
+        90,
+        518,
+        390
+      ],
+      "size": [
+        440,
+        300
+      ],
+      "opaque_rgb_identical_pixels": 49205
+    },
+    {
+      "id": "tab-community-active",
+      "crop": [
+        78,
+        511,
+        518,
+        811
+      ],
+      "size": [
+        440,
+        300
+      ],
+      "opaque_rgb_identical_pixels": 50728
+    },
+    {
+      "id": "tab-play",
+      "crop": [
+        547,
+        90,
+        987,
+        390
+      ],
+      "size": [
+        440,
+        300
+      ],
+      "opaque_rgb_identical_pixels": 57043
+    },
+    {
+      "id": "tab-play-active",
+      "crop": [
+        547,
+        511,
+        987,
+        811
+      ],
+      "size": [
+        440,
+        300
+      ],
+      "opaque_rgb_identical_pixels": 60131
+    },
+    {
+      "id": "tab-home",
+      "crop": [
+        1010,
+        90,
+        1450,
+        390
+      ],
+      "size": [
+        440,
+        300
+      ],
+      "opaque_rgb_identical_pixels": 50161
+    },
+    {
+      "id": "tab-home-active",
+      "crop": [
+        1010,
+        511,
+        1450,
+        811
+      ],
+      "size": [
+        440,
+        300
+      ],
+      "opaque_rgb_identical_pixels": 52170
+    }
+  ]
+}

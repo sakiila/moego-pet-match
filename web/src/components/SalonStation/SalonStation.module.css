@@ -1,0 +1,252 @@
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+  min-height: var(--salon-station-min-height);
+  padding: var(--space-2);
+  border: var(--stroke) solid var(--color-brand-soft-edge);
+  border-radius: var(--radius-lg);
+  background: var(--card);
+  font: inherit;
+  text-align: left;
+  color: var(--fg);
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+}
+
+.card[data-station='bath'] { background: var(--salon-bath-bg); }
+.card[data-station='dry'] { background: var(--salon-dry-bg); }
+.card[data-station='trim'],
+.card[data-station='accessory'] { background: var(--salon-trim-bg); }
+
+.card[data-state='locked'] {
+  border-color: var(--line);
+  background: var(--panel);
+  opacity: var(--salon-locked-opacity);
+}
+
+.card[data-state='empty'] {
+  cursor: default;
+}
+
+.card[data-target] {
+  border-style: dashed;
+  border-color: var(--color-brand);
+  cursor: pointer;
+}
+
+.card[data-selected] {
+  border-color: var(--color-brand);
+  box-shadow: 0 0 0 3px var(--color-brand-soft);
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.badge {
+  display: grid;
+  place-items: center;
+}
+
+.name {
+  font-weight: var(--weight-bold);
+}
+
+.ticket {
+  position: absolute;
+  top: var(--space-2);
+  right: var(--space-2);
+}
+
+.stage {
+  display: grid;
+  flex: 1;
+  justify-items: center;
+  align-content: center;
+  gap: var(--space-1);
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  touch-action: none;
+}
+
+.cell {
+  position: relative;
+  display: grid;
+  min-width: 0;
+}
+
+.card[data-state='busy'] .stage > :first-child {
+  margin-inline-end: var(--salon-ticket-room);
+}
+
+.stage[data-drag] {
+  cursor: grab;
+}
+
+.stage:focus-visible,
+.option:focus-visible,
+.card:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+
+.hint {
+  font-size: var(--text-xs);
+  font-weight: var(--weight-bold);
+  text-align: center;
+  color: var(--fg-muted);
+}
+
+.hint[data-zone] {
+  color: var(--salon-sign-ink);
+  animation: nudge 400ms ease-in-out infinite alternate;
+}
+
+.card[data-state='empty'] .hint {
+  margin: auto;
+}
+
+
+.locked {
+  display: grid;
+  flex: 1;
+  justify-items: center;
+  align-content: center;
+  gap: var(--space-1);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-bold);
+}
+
+.options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-1);
+  width: 100%;
+}
+
+.option {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  min-height: var(--touch-target);
+  padding: var(--space-1) 0;
+  border: var(--stroke) solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--card);
+  font: inherit;
+  font-size: var(--text-xs);
+  font-weight: var(--weight-bold);
+  color: var(--fg);
+  cursor: pointer;
+}
+
+.option:active {
+  border-color: var(--color-brand);
+}
+
+.card[data-target] {
+  animation: beckon 900ms ease-in-out infinite alternate;
+}
+
+/* 结账小费飘字：从工位升起、淡出。 */
+.float {
+  position: absolute;
+  z-index: 3;
+  top: 38%;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px var(--space-2);
+  border-radius: var(--radius-pill);
+  background: var(--card);
+  box-shadow: var(--shadow-soft);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-display);
+  white-space: nowrap;
+  color: var(--color-brand);
+  pointer-events: none;
+  animation: tip 1400ms ease-out forwards;
+}
+
+.blocked {
+  position: absolute;
+  z-index: 2;
+  inset: auto var(--space-2) var(--space-2);
+  padding: var(--space-1);
+  border-radius: var(--radius-md);
+  background: var(--salon-blocked-bg);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-bold);
+  text-align: center;
+  color: var(--card);
+}
+
+/* 泡泡溢出：盖住整个工位，五个大泡泡等着点掉。 */
+.bubbles {
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+  border-radius: var(--radius-lg);
+  background: var(--salon-bubble-cover);
+}
+
+.bubble {
+  position: absolute;
+  width: var(--touch-target);
+  height: var(--touch-target);
+  padding: 0;
+  border: 2px solid var(--salon-bubble-edge);
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 30%, var(--card) 0 18%, var(--salon-bubble-fill) 19% 100%);
+  cursor: pointer;
+  animation: bob 1200ms ease-in-out infinite alternate;
+  animation-delay: calc(var(--i) * 140ms);
+}
+
+@keyframes tip {
+  0% { transform: translate(-50%, 0) scale(0.6); opacity: 0; }
+  20% { transform: translate(-50%, -20px) scale(1.1); opacity: 1; }
+  100% { transform: translate(-50%, -90px) scale(0.9); opacity: 0; }
+}
+
+@keyframes beckon {
+  from { box-shadow: 0 0 0 0 var(--color-brand-soft); }
+  to { box-shadow: 0 0 0 6px var(--color-brand-soft); }
+}
+
+@keyframes nudge {
+  from { transform: scale(1); }
+  to { transform: scale(1.12); }
+}
+
+@keyframes bob {
+  from { transform: translateY(0); }
+  to { transform: translateY(-6px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card[data-target],
+  .hint[data-zone],
+  .bubble {
+    animation: none;
+  }
+  .float {
+    animation-duration: 1ms;
+    animation-delay: 1200ms;
+    transform: translate(-50%, -20px);
+  }
+}
+

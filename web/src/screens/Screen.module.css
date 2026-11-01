@@ -16,6 +16,12 @@
   flex: 1;
 }
 
+/* 铺满一屏、不滚动（美容台 3D 小店）。 */
+.fill {
+  height: 100dvh;
+  gap: var(--space-2);
+}
+
 .home {
   gap: var(--space-2);
 }

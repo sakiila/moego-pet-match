@@ -1,0 +1,36 @@
+{
+  "source": "design/concepts/salon-showcase-v2.png",
+  "sourceSize": [
+    1374,
+    1145
+  ],
+  "sourceSha256": "95ace2e88c5c98e0417abe1ca562c75e32ef921b30f52d4fa292250c6c628b5c",
+  "cropBox": [
+    14,
+    305,
+    1360,
+    872
+  ],
+  "cropSize": [
+    1346,
+    567
+  ],
+  "placement": [
+    1,
+    444
+  ],
+  "canvasSize": [
+    1348,
+    1011
+  ],
+  "canvasFill": "#fff9ee",
+  "master": "salon-background-v1.png",
+  "masterSha256": "6ab8cedeb3571822ae6a30c5e780d4b6fa767b8c539152bf490065393d417577",
+  "web": "web/src/ui/art/game-cards-poster-v1/salon.webp",
+  "webSize": [
+    1000,
+    750
+  ],
+  "webSha256": "8cee56eee3fc9a0da95fb310fcba009db98e412515d650c809c4c7961fb4a9b1",
+  "pixelPreserved": true
+}

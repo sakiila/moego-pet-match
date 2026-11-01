@@ -9,17 +9,19 @@ import styles from './Social.module.css';
 
 export interface SocialHeaderProps {
   title: string;
-  /** 回游戏首页（品牌栏「回门店」）。 */
-  onHome: () => void;
+  /** 回游戏首页（品牌栏「回门店」）；社交为主改版由底部栏切换，不传。 */
+  onHome?: () => void;
   /** 子页的来路返回；根页不传，标题左对齐。 */
   back?: { label: string; onClick: () => void };
   /** 品牌栏右侧的身份头像，点开下拉：我的动态、我的称号、收工。 */
   identity?: SocialIdentityProps;
   /** 页面导航栏右侧的当前页主操作。 */
   children?: ReactNode;
+  /** 社区首屏的大标题（图稿 social-first-community-v2）。 */
+  prominent?: boolean;
 }
 /** 动态墙页头：上层沿用门店品牌栏（MoeGo / 回门店 / 语言 / 头像），下层是返回来路、标题与主操作。 */
-export function SocialHeader({ title, onHome, back, identity, children }: SocialHeaderProps) {
+export function SocialHeader({ title, onHome, back, identity, children, prominent = false }: SocialHeaderProps) {
   const { t } = useI18n();
   return (
     <header className={styles.header}>
@@ -29,7 +31,7 @@ export function SocialHeader({ title, onHome, back, identity, children }: Social
         backLabel={t('social.back_shop')}
         trailing={identity && <SocialIdentity {...identity} />}
       />
-      <div className={back ? styles.pageNav : styles.rootNav}>
+      <div className={back ? styles.pageNav : styles.rootNav} data-prominent={prominent || undefined}>
         {back && (
           <button type="button" className={styles.back} onClick={back.onClick}>
             <Icon name="back" size={18} />

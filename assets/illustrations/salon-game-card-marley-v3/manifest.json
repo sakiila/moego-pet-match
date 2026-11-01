@@ -1,0 +1,24 @@
+{
+  "previousBackground": "assets/illustrations/salon-game-card-fullbleed-v2/salon-background-v2.png",
+  "method": "Codex built-in image_gen targeted pet replacement",
+  "pet": {
+    "id": "pet_5746e9824aff",
+    "name": "Marley",
+    "owner": "Rachel Shaw",
+    "reference": "assets/pets/stickers-b-head-active-v1/1024/pet_5746e9824aff.png",
+    "referenceSha256": "bd90228ca9eb463a36de81b2868235d1efd999bdc558187d5be762e8d027149b"
+  },
+  "master": "salon-background-v3.png",
+  "masterSize": [
+    1448,
+    1086
+  ],
+  "masterSha256": "5f3569fb94099c400a146f221fad54afae81f6f56d6fceacb4abb5657210d94a",
+  "web": "web/src/ui/art/game-cards-poster-v1/salon-v3.webp",
+  "webSize": [
+    1000,
+    750
+  ],
+  "webSha256": "1ccc472c3efc073900dc2e21166c02479e1b7e8ea2032920c4e1043f6418ba08",
+  "review": "Marley likeness, black coat, brown eyes, gray muzzle and floppy ears preserved; head only; no UI lettering"
+}

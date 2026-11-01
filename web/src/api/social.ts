@@ -1,6 +1,7 @@
 import { isGalleryPath } from '../app/entryRoute';
 import type { SocialComment, SocialNotice, SocialPerson, SocialPet, SocialPhoto, SocialPost } from '../social/model';
 import { resizeSocialPhoto } from '../social/photos';
+import type { CommunityPet } from './types';
 
 export class SocialApiError extends Error {
   constructor(
@@ -49,12 +50,16 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
 }
 const post = (id: string) => `/api/social/posts/${encodeURIComponent(id)}`;
 export const socialApi = {
-  config: () => request<{ enabled: boolean }>('/api/social/config'),
+  config: () => request<{ enabled: boolean; community?: boolean; communityAll?: boolean }>('/api/social/config'),
   session: () => request<SocialSession>('/api/social/session'),
+  /** 社交为主改版的公开宠物名录；开关外返回 404。 */
+  communityPets: () => request<{ pets: CommunityPet[] }>('/api/community/pets'),
   posts: (scope: 'all' | 'mine' = 'all', source: 'native' | 'slack' = 'native', cursor?: string | null) =>
     request<PostPage>(
       `/api/social/posts?scope=${scope}&source=${source}${cursor ? `&cursor=${encodeURIComponent(cursor)}` : ''}`,
     ),
+  /** 宠物主页「TA 的动态」：关联这只宠物的动态（首页一页）。 */
+  petPosts: (petId: string) => request<PostPage>(`/api/social/posts?pet=${encodeURIComponent(petId)}`),
   post: (id: string) => request<SocialPost>(post(id)),
   async publish(value: SocialPost) {
     const input = {

@@ -12,6 +12,8 @@ describe('gallery preview isolation', () => {
     ['read household pets', () => api.getPlayerPets('U03FPQWGTN2', 'U_TEST_ALICE')],
     ['like player', () => api.likePlayer('U03FPQWGTN2', 'U_TEST_ALICE')],
     ['register game', () => api.registerGame('U03FPQWGTN2', 'normal')],
+    ['read rescue progress', () => api.getRescueProgress('U03FPQWGTN2')],
+    ['save rescue progress', () => api.saveRescueProgress('U03FPQWGTN2', { version: 1, currentLevel: 1, completedLevels: [] })],
     ['save result', () => api.submitResult('game', 'U03FPQWGTN2', {} as ResultPayload)],
     ['answer quiz', () => api.answerQuiz('quiz', 'U03FPQWGTN2', null)],
     ['equip title', () => api.equipTitle('U03FPQWGTN2', null)],
@@ -34,6 +36,17 @@ describe('gallery preview isolation', () => {
 
     await expect(api.requestDeletion('player', null, 'Request')).resolves.toEqual(result);
     expect(fetch).toHaveBeenCalledWith('/api/deletion-requests', expect.objectContaining({ method: 'POST' }));
+  });
+});
+
+describe('background rescue progress', () => {
+  it('leaves expired-session handling to the active account queue', async () => {
+    const dispatchEvent = vi.fn();
+    vi.stubGlobal('location', { pathname: '/' });
+    vi.stubGlobal('window', { dispatchEvent });
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response(JSON.stringify({ error: 'login_required' }), { status: 401 })));
+    await expect(api.getRescueProgress('old-player')).rejects.toMatchObject({ kind: 'unauthorized' });
+    expect(dispatchEvent).not.toHaveBeenCalled();
   });
 });
 

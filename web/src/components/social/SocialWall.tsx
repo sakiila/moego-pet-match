@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { Fragment, useEffect, useRef, useState, type ReactNode } from 'react';
 import { useI18n, type MessageKey } from '../../i18n';
 import {
   emptyReactions,
@@ -23,7 +23,18 @@ import { SocialDialogs, type SocialOverlay } from './SocialDialogs';
 import styles from './Social.module.css';
 
 const COMMENTS_ID = 'social-comments';
-export type SocialPage = { name: 'gate' | 'feed' | 'mine' | 'compose' | 'activity' } | { name: 'post'; id: string };
+export type SocialPage =
+  | { name: 'gate' | 'feed' | 'mine' | 'compose' | 'activity' | 'pets' }
+  | { name: 'post'; id: string }
+  /** 社交为主改版的宠物主页；focus 为 paws 时滚到爪印簿（「打个招呼」）。 */
+  | { name: 'pet'; id: string; focus?: 'paws' };
+
+/** 社区页面之间的跳转，由动态墙统一压入历史记录。 */
+export interface CommunityNav {
+  openPet: (petId: string, focus?: 'paws') => void;
+  openPost: (postId: string) => void;
+  openPets: () => void;
+}
 export interface SocialWallProps {
   state: SocialState;
   viewer: SocialPerson;
@@ -48,6 +59,17 @@ export interface SocialWallProps {
   onReset: () => void;
   /** 与浏览器 / 系统返回联动：站内每进一页压一条历史，返回统一走同一套回退。 */
   browserHistory?: boolean;
+  /**
+   * 社交为主改版：动态列表成为「社区」首屏。top 替换副标题与全部 / 我的切换，
+   * insertAfter 在第 index 条动态后穿插内容；各页不再显示「回门店」（由底部栏切换）。
+   */
+  community?: {
+    top: (nav: CommunityNav) => ReactNode;
+    insertAfter: (index: number, nav: CommunityNav) => ReactNode;
+    petPage: (petId: string, nav: CommunityNav, focus?: 'paws') => ReactNode;
+    petsPage: (nav: CommunityNav) => ReactNode;
+    petName: (petId: string) => string;
+  };
 }
 
 /** 社交模块的页面编排；所有帖子、身份和媒体都由上层传入。 */
@@ -69,6 +91,7 @@ export function SocialWall({
   onPageChange,
   readPhoto,
   onHome,
+  community,
   onReset,
   browserHistory = false,
 }: SocialWallProps) {
@@ -338,10 +361,18 @@ export function SocialWall({
       }}
       onComments={() => (detail ? focusComment() : navigate({ name: 'post', id: post.id }, showComments))}
       onAuthor={onAuthor}
+      onPet={community ? (petId) => navigate({ name: 'pet', id: petId }) : undefined}
     />
   );
   const feed = page.name === 'feed';
   const mine = page.name === 'mine';
+  const homeAction = community ? undefined : goHome;
+  const nav: CommunityNav = {
+    openPet: (petId, focus) => navigate({ name: 'pet', id: petId, focus }),
+    openPost: (postId) => navigate({ name: 'post', id: postId }),
+    openPets: () => navigate({ name: 'pets' }),
+  };
+  const petPage = page.name === 'pet' || page.name === 'pets';
   const ids = mine ? state.mineIds?.[sourceTab] : state.feedIds;
   const list =
     listState === 'empty'
@@ -353,7 +384,17 @@ export function SocialWall({
   const title: MessageKey =
     page.name === 'post' ? 'social.post_detail' : page.name === 'activity' ? 'social.activity' : 'social.my_posts';
   const from = history.current.at(-1)?.page.name;
-  const backLabel = t(from === 'activity' ? 'social.back_activity' : from === 'mine' ? 'social.back_mine' : 'social.back_feed');
+  const backLabel = t(
+    from === 'activity' ? 'social.back_activity'
+      : from === 'mine' ? 'social.back_mine'
+      : from === 'pets' ? 'pet_page.back_pets'
+      : from === 'pet' ? 'social.back'
+      : community ? 'pet_page.back' : 'social.back_feed',
+  );
+  const pageTitle =
+    page.name === 'pet' ? t('pet_page.title', { pet: community?.petName(page.id) ?? '' })
+      : page.name === 'pets' ? t('community.all_pets')
+      : t(feed ? (community ? 'community.title' : 'social.title') : title);
   const identity = {
     person: viewer,
     onMine: () => page.name !== 'mine' && navigate({ name: 'mine' }),
@@ -388,7 +429,7 @@ export function SocialWall({
         <>
           <SocialHeader
             title={t('social.new_post')}
-            onHome={goHome}
+            onHome={homeAction}
             identity={identity}
             back={{ label: t('social.cancel'), onClick: cancelDraft }}
           >
@@ -424,23 +465,27 @@ export function SocialWall({
       ) : (
         <>
           <SocialHeader
-            title={t(feed ? 'social.title' : title)}
-            onHome={goHome}
+            title={pageTitle}
+            onHome={homeAction}
             identity={identity}
             back={feed ? undefined : { label: backLabel, onClick: back }}
+            prominent={feed && !!community}
           >
             {feed ? (
               <>
-                <button
-                  className={styles.iconButton}
-                  aria-label={t('social.activity')}
-                  onClick={() => navigate({ name: 'activity' })}
-                >
-                  <Icon name="social-bell" size={26} />
-                  {(state.unreadCount ?? notices.filter((n) => !n.read).length) > 0 && (
-                    <span className={styles.unreadDot} />
-                  )}
-                </button>
+                {/* 社交为主改版：消息移到「我家 · 收到的互动」，社区不再放铃铛。 */}
+                {!community && (
+                  <button
+                    className={styles.iconButton}
+                    aria-label={t('social.activity')}
+                    onClick={() => navigate({ name: 'activity' })}
+                  >
+                    <Icon name="social-bell" size={26} />
+                    {(state.unreadCount ?? notices.filter((n) => !n.read).length) > 0 && (
+                      <span className={styles.unreadDot} />
+                    )}
+                  </button>
+                )}
                 <button className={styles.smallCta} onClick={() => navigate({ name: 'compose' })}>
                   {t('social.publish')}
                 </button>
@@ -458,7 +503,7 @@ export function SocialWall({
               <button className={styles.smallCta} onClick={() => navigate({ name: 'compose' })}>
                 {t('social.publish')}
               </button>
-            ) : (
+            ) : petPage ? null : (
               <button
                 className={styles.iconButton}
                 aria-label={t('social.more')}
@@ -471,7 +516,9 @@ export function SocialWall({
           </SocialHeader>
           {(feed || mine) && (
             <>
-              {feed ? (
+              {feed && community ? (
+                <div className={styles.communityTop}>{community.top(nav)}</div>
+              ) : feed ? (
                 <p className={styles.subtitle}>{t('social.subtitle')}</p>
               ) : (
                 <div className={styles.profile}>
@@ -482,7 +529,7 @@ export function SocialWall({
                   </div>
                 </div>
               )}
-              <div className={styles.tabs} role="tablist" aria-label={t('social.title')}>
+              {!(feed && community) && <div className={styles.tabs} role="tablist" aria-label={t('social.title')}>
                 {feed ? (
                   <>
                     <button className={styles.tab} role="tab" aria-selected onClick={() => {}}>
@@ -515,7 +562,7 @@ export function SocialWall({
                     </button>
                   ))
                 )}
-              </div>
+              </div>}
               {listState === 'loading' || listState === 'error' ? (
                 <SocialEmpty state={listState} onRetry={() => setListState('normal')} />
               ) : !list.length ? (
@@ -524,7 +571,10 @@ export function SocialWall({
                   onCreate={() => navigate({ name: 'compose' })}
                 />
               ) : (
-                list.map((p) => postCard(p))
+                list.map((p, i) => {
+                  const extra = feed && community ? community.insertAfter(i, nav) : null;
+                  return extra ? <Fragment key={p.id}>{postCard(p)}<div className={styles.communityInsert}>{extra}</div></Fragment> : postCard(p);
+                })
               )}
               {nextPage && (
                 <button
@@ -595,6 +645,8 @@ export function SocialWall({
                 state="empty"
               />
             ))}
+          {page.name === 'pet' && community && <div className={styles.communityPage}>{community.petPage(page.id, nav, page.focus)}</div>}
+          {page.name === 'pets' && community && <div className={styles.communityPage}>{community.petsPage(nav)}</div>}
           {page.name === 'activity' && (
             <SocialActivity
               notices={notices}
@@ -685,7 +737,7 @@ export function SocialWall({
           post={photoPost}
           initialIndex={photoView.index}
           onClose={() => setPhotoView(null)}
-          onHome={goHome}
+          onHome={homeAction}
         />
       )}
       {toast && (

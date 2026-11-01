@@ -1,5 +1,6 @@
-import type { ReactNode } from 'react';
+import { createContext, useContext, type ReactNode } from 'react';
 import { useI18n, type MessageKey } from '../../i18n';
+import { PlanetWordmark } from '../PlanetWordmark/PlanetWordmark';
 import { Icon } from '../../ui/primitives/Icon';
 import { SeasonalBadge, useSeasonalTheme } from '../SeasonalTheme/SeasonalTheme';
 import logoSrc from '../../ui/art/moego-logo.webp';
@@ -15,8 +16,18 @@ import styles from './BrandHeader.module.css';
 
 const SEASONAL_ART = import.meta.glob<string>('../../ui/art/halloween/*.webp', { eager: true, query: '?url', import: 'default' });
 
+/**
+ * 「回门店」按钮的去向说明：社交为主改版里全屏页返回的是进入前所在的栏，
+ * App 在这些页面外层提供「返回」与普通返回图标，组件无需逐页改参数。
+ */
+export const BrandBackContext = createContext<{ label: string; icon: 'back' } | null>(null);
+
+/** 三个主栏共用身份入口，由 App 提供当前玩家与导航操作。 */
+export const BrandIdentityContext = createContext<ReactNode>(null);
+
 export interface BrandHeaderProps {
   /** game：游戏名；scheduling：Smart Scheduling；fish：鱼关；hall：光荣榜；report / fish-report：结算页；collection：图鉴字标。 */
+  productBrand?: boolean;
   title?: 'game' | 'scheduling' | 'fish' | 'hall' | 'report' | 'fish-report' | 'collection';
   /** 标题下的一句说明。 */
   tagline?: MessageKey;
@@ -41,8 +52,10 @@ export interface BrandHeaderProps {
 }
 
 /** 顶部：MoeGo 字标 + 中/EN 切换 + 标题；切换只改界面文字，不影响本局。 */
-export function BrandHeader({ title = 'scheduling', tagline, trailing, heading, onBack, headingAccent, headingAction, schedulingArt = false, boardArt = false, barOnly = false, backLabel }: BrandHeaderProps) {
+export function BrandHeader({ productBrand = false, title = 'scheduling', tagline, trailing, heading, onBack, headingAccent, headingAction, schedulingArt = false, boardArt = false, barOnly = false, backLabel }: BrandHeaderProps) {
   const { t, locale, setLocale } = useI18n();
+  const backContext = useContext(BrandBackContext);
+  const sharedIdentity = useContext(BrandIdentityContext);
   const seasonal = useSeasonalTheme();
   const wordmark = (name: string, fallback: string) => seasonal ? SEASONAL_ART[`../../ui/art/halloween/${name}.webp`] ?? fallback : fallback;
   const report = title === 'report' || title === 'fish-report';
@@ -69,13 +82,13 @@ export function BrandHeader({ title = 'scheduling', tagline, trailing, heading, 
     <header className={className} data-locale={locale}>
       <div className={styles.bar}>
         <span className={styles.logoFrame}>
-          <img className={styles.logo} src={logoSrc} alt="MoeGo" width={120} height={32} />
+          {sharedIdentity || productBrand ? <PlanetWordmark compact /> : <img className={styles.logo} src={logoSrc} alt="MoeGo" width={120} height={32} />}
         </span>
         <span className={styles.right}>
           {onBack && (
             <button type="button" className={styles.back} onClick={onBack} data-testid="back">
-              <Icon name="back-to-shop" size={22} />
-              {backLabel ?? t('action.back_to_shop')}
+              <Icon name={backContext?.icon ?? 'back-to-shop'} size={22} />
+              {backLabel ?? backContext?.label ?? t('action.back_to_shop')}
             </button>
           )}
           <span className={styles.lang}>
@@ -87,7 +100,7 @@ export function BrandHeader({ title = 'scheduling', tagline, trailing, heading, 
               EN
             </button>
           </span>
-          {trailing}
+          {sharedIdentity ?? trailing}
         </span>
       </div>
       {barOnly ? null : pageHeading && headingAccent ? (

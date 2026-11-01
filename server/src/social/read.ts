@@ -70,7 +70,7 @@ export async function postViews(db: SocialDb, rows: Record<string, any>[], viewe
 export async function listPosts(
   db: SocialDb,
   viewerId: string,
-  options: { scope?: string; source?: string; cursor?: string; limit?: number } = {},
+  options: { scope?: string; source?: string; pet?: string; cursor?: string; limit?: number } = {},
 ) {
   const cursor = decodeCursor(options.cursor);
   const limit = Math.min(options.limit ?? 20, 50);
@@ -78,6 +78,7 @@ export async function listPosts(
     `${base} WHERE ${visiblePost}
     AND ($1::text IS NULL OR p.author_id=$1) AND ($2::text IS NULL OR p.source=$2)
     AND ($3::timestamptz IS NULL OR (p.created_at,p.id)<($3::timestamptz,$4::uuid))
+    AND ($6::text IS NULL OR p.pet_id=$6)
     ORDER BY p.created_at DESC,p.id DESC LIMIT $5`,
     [
       options.scope === 'mine' ? viewerId : null,
@@ -85,6 +86,7 @@ export async function listPosts(
       cursor?.[0] ?? null,
       cursor?.[1] ?? null,
       limit + 1,
+      options.pet ?? null,
     ],
   );
   const page = rows.slice(0, limit);

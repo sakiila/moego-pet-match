@@ -106,7 +106,7 @@
 | identity.search | 搜索你的 Slack 名字 | Search your Slack name |
 | identity.hint | 选择自己的身份，成绩和图鉴会记在这里。 | Choose your own profile. Your scores and collection will be saved to it. |
 | identity.selected | 当前选择：{playerName} | Selected: {playerName} |
-| identity.confirm | 以 {playerName} 身份 Clock In | Clock In as {playerName} |
+| identity.confirm | 以 {playerName} 身份继续 | Continue as {playerName} |
 | identity.menu | {playerName} 的身份菜单 | Profile menu for {playerName} |
 | action.clock_out | Clock Out | Clock Out |
 | identity.not_found | 没找到你的同事身份。换个名字试试，或联系 Bob 更新资料。 | We couldn't find your coworker profile. Try another name or contact Bob. |
@@ -981,3 +981,368 @@
 `{end}` 使用实际活动结束端点，按深圳时间显示日期与24小时制时刻；本期示例为中文 `11/2 00:00`、英文 `Nov 2, 00:00`。
 
 成功、过期、服务进度、剩余秒数和 +1000 反馈沿用现有催单文案；没有新增糖果货币或节日奖励。
+
+## 2026-10-30 社交为主改版 · 草稿
+
+仅在改版开关开启时使用；图稿见 DESIGN_NOTES「社交为主改版 v2」。英文栏名为草稿，待用户确认。宠物名与同事名保留原文。
+
+| Key | 中文 | English |
+| --- | --- | --- |
+| tabs.community | 社区 | Community |
+| tabs.play | 一起玩 | Play |
+| tabs.home | 我家 | My Home |
+| tabs.unread | {count} 条新互动 | {count} new |
+| community.title | 社区 | Community |
+| community.post | 发布 | Post |
+| community.star_label | 今日来串门 | Today's visitor |
+| community.star_owner | {owner} 家 | {owner}'s |
+| community.star_open | 看看主页 | View profile |
+| community.star_invite | 来留个爪印，认识一下吧 | Leave a pawprint and make a friend |
+| community.all_pets | 全部毛孩子 | All Pets |
+| community.all_pets_count | {count} 只 | {count} pets |
+| community.meet_title | 认识一下 {pet} | Meet {pet} |
+| community.meet_owner | {owner} 家的{species} · 来给 TA 留个爪印吧 | {owner}'s {species} · Leave them a pawprint |
+| community.meet_action | 打个招呼 | Say hi |
+| pet_page.title | {pet}的主页 | {pet}'s Page |
+| pet_page.back | 返回社区 | Back to Community |
+| pet_page.owner | {owner} 家的{species} | {owner}'s {species} |
+| pet_page.posts | TA 的动态 | Their Moments |
+| pet_page.card_title | 图鉴卡：生活照与主人说 | Pet Card: photo & owner's note |
+| pet_page.card_locked | 在游戏里遇见 TA 后解锁 | Unlocks when you meet them in a game |
+| pet_page.card_go | 去一起玩 | Go play |
+| play.title | 一起玩 | Play |
+| play.event_ends | 本周活动 · 还剩 {days} 天 | This week · {days} days left |
+| play.shop_title | 毛孩子全明星 | Pet All-Stars |
+| play.shop_subtitle | 90 秒宠物店三消 | 90-second pet shop match-3 |
+| play.today_best | 今日最好 {score} · 第 {rank} 名 | Today's best {score} · #{rank} |
+| play.leaderboard | 排行榜 | Leaderboard |
+| home.title | 我家 | My Home |
+| home.pets | 我家毛孩子 | My Pets |
+| home.add_pet | 添加 | Add |
+| home.no_pet_prompt | 家里也有毛孩子？ | Got a pet at home? |
+| home.no_pet_action | 添加我家宠物 | Add my pet |
+| home.new_paws | {count} 条新爪印 | {count} new pawprints |
+| home.interactions | 收到的互动 | Activity |
+| home.interactions_empty | 给毛孩子留爪印，主人回爪会出现在这里。 | Leave pawprints for pets — owners' replies show up here. |
+| home.paw_left | {name} 给{pet}留了爪印：{phrase} | {name} left {pet} a pawprint: {phrase} |
+| home.paw_replied | {owner} 代{pet}回了你一个爪印 | {owner} pawed back for {pet} |
+| home.liked | {name} 给你送了个赞 | {name} gave you a high five |
+| home.view_all | 查看全部 | View all |
+| home.album | 我的卡册 | My Card Album |
+| home.album_progress | 已收集 {collected} / {total} | Collected {collected} / {total} |
+| home.album_titles | 称号 {unlocked} / {total} | Titles {unlocked} / {total} |
+| home.album_open | 打开卡册 | Open album |
+| home.my_posts | 我的动态 | My Moments |
+| home.no_posts | 还没发过动态 | No moments yet |
+| home.no_posts_action | 去发布 | Post one |
+
+`{species}` 取「猫 / 狗 / 毛孩子」与 cat / dog / pet。动态评论类互动沿用「毛孩子动态 · 真实服务补充」的现有消息文案。
+
+改版生效时（本人在开关内，或已全员开放——登录前的身份页按 `/api/social/config` 的 `communityAll` 判断），信息使用说明的「会在哪里展示」改用下列正文，其余五项不变；开关关闭时沿用 `info.full.display` 原文。
+
+| Key | 中文 | English |
+| --- | --- | --- |
+| info.full.display_community | **会在哪里展示**：名字、头像、成绩、收集记录和称号会在排行榜、玩家卡或宠物卡展示。所有同事都能在社区和宠物主页看到每只已上架宠物的贴纸、名字、主人（姓名与头像）和认识人数，以及爪印簿中的同事姓名、头像、固定短句和主人回应；处理后的照片与主人说仍只对已收集该宠物的玩家和主人展示。你在社区发布的动态、留言和互动按「动态与照片使用说明」展示。游戏不验证 Slack 身份，持有链接的人也可能查看，请勿转发链接。 | **Where it shows up**: names, avatars, scores, collection activity, and titles appear on leaderboards, player cards, or pet cards. Every coworker can see each published pet's sticker, name, owner (name and avatar), and how many people have met it in Community and on its pet page, along with the coworker names, avatars, preset messages, and owner replies in its Pawprint Book. Processed photos and the owner's quote are still only shown to players who have collected that pet and to its owner. Your Community posts, comments, and reactions are shown as described in the Moments & Photos notice. Slack identities are not verified; anyone with the link may be able to view this information. Please do not forward it. |
+
+### 已实现补充键（2026-10-30，第 2–4 块）
+
+草稿表之外、实现时新增或改名的键；与 web/src/i18n 同步。「我家 · 收到的互动」里的爪印沿用按宠物汇总的 `paw_book.message_notice` / `paw_book.reply_notice`，动态消息沿用 `social.notice_*`。
+
+| Key | 中文 | English |
+| --- | --- | --- |
+| community.meet_owner_none | 来给 TA 留个爪印吧 | Leave them a pawprint |
+| community.species_cat | 猫 | cat |
+| community.species_dog | 狗 | dog |
+| community.species_pet | 毛孩子 | pet |
+| community.pets_failed | 毛孩子名单没读到 | Couldn't load the pets |
+| pet_page.back_pets | 返回全部毛孩子 | Back to All Pets |
+| pet_page.known | 已有 {count} 位同事认识了 TA | {count} coworkers have met them |
+| pet_page.known_none | 还没有同事在游戏里遇见 TA | No one has met them in a game yet |
+| pet_page.paw_count | {count} 个爪印 | {count} pawprints |
+| pet_page.paw_all | 看看全部爪印 | See all pawprints |
+| pet_page.paw_own_hint | 同事留下的爪印会出现在这里 | Coworkers' pawprints will show up here |
+| pet_page.posts_empty | 还没有关联 TA 的动态 | No moments about them yet |
+| pet_page.card_open | 翻开图鉴卡 | Open pet card |
+| pet_page.failed | TA 的资料没读到 | Couldn't load their page |
+| pets_page.search | 搜宠物名或主人名 | Search pets or owners |
+| pets_page.empty | 没有找到这个名字的毛孩子 | No pets match that name |
+| pets_page.clear | 清空搜索 | Clear search |
+| home.settings | 设置 | Settings |
+| home.clock_out | 收工 | Clock out |
+| home.pets_failed | 我家毛孩子没读到 | Couldn't load your pets |
+| home.interactions_failed | 互动没读到 | Couldn't load activity |
+| home.comment_excerpt | {name} 评论了你的动态：{excerpt} | {name} commented: {excerpt} |
+| home.album_failed | 卡册没读到 | Couldn't load your album |
+
+
+### 一起玩（2026-10-30，第 5 块）
+
+游戏卡文案由小游戏注册表引用；`action.back` 用于改版开启时全屏页的返回按钮（替代「回门店」）。
+
+| Key | 中文 | English |
+| --- | --- | --- |
+| play.today_none | 今天还没开工 | No shift yet today |
+| play.streak | 连续开工 {days} 天 | {days}-day streak |
+| play.streak_none | 今天开一局，打卡从今天算起 | Play today to start a streak |
+| play.coming_soon | 更多小游戏筹备中 | More mini-games on the way |
+| action.back | 返回 | Back |
+
+## 一笔护崽（2026-10-30 · 接入一起玩）
+
+仅显示于社交为主改版的「一起玩」。12 关独立闯关，进度按登录身份同步到后端并保留本机备份，不计入三消分数、排行、打卡、图鉴或阵营积分。原八关后追加四关进阶挑战；进度与全部通关文案的 `{total}` 来自实际关卡总数。
+
+| Key | 中文 | English |
+| --- | --- | --- |
+| `play.rescue_title` | 一笔护崽 | Draw to Protect |
+| `play.rescue_subtitle` | 画一笔，护住 Deedee | One line to keep Deedee safe |
+| `play.rescue_start` | 开始守护 | Protect Deedee |
+| `play.rescue_progress` | 已守护 {count} / {total} 关 | {count} / {total} gardens protected |
+| `rescue.back` | 返回一起玩 | Back to Play |
+| `rescue.loading` | 正在准备小花园… | Getting the garden ready… |
+| `rescue.load_error` | 小花园没有加载好，请重试。 | The garden could not load. Please retry. |
+| `rescue.retry` | 重新加载 | Reload game |
+| `rescue.save_failed` | 本机进度暂时无法保存，当前仍可继续玩。 | Progress cannot be saved on this device right now. You can keep playing. |
+| `rescue.local_progress` | 进度保存在本设备。 | Progress is saved on this device. |
+| `rescue.cloud_syncing` | 正在同步账号进度… | Syncing your progress… |
+| `rescue.cloud_saved` | 进度已同步到账号。 | Progress is saved to your account. |
+| `rescue.cloud_offline` | 进度已保存在本机，联网后自动同步。 | Progress is saved on this device and will sync when you reconnect. |
+| `rescue.cloud_unsaved` | 进度尚未保存，请保持页面打开并联网重试。 | Progress is not saved yet. Keep this page open and reconnect to retry. |
+| `rescue.exit_title` | 先离开小花园？ | Leave the garden? |
+| `rescue.exit_body` | 这一笔尚未结束，离开后需要重新画；已通关的关卡会保留。 | This attempt will restart when you return. Completed gardens stay saved. |
+| `rescue.resume` | 继续守护 | Keep protecting |
+| `rescue.leave` | 离开 | Leave |
+| `rescue.title` | 一笔护崽 | Draw to Protect |
+| `rescue.garden` | 毛孩子的小花园 | A little garden for pets |
+| `rescue.subtitle` | 你的一笔，是 TA 的小小避风港。 | One little line. A safe little place. |
+| `rescue.ready` | 画一笔，护住 {petName} | Draw one line to protect {petName} |
+| `rescue.warning` | 绕开毛孩子、蜂巢和地面哦 | Draw around your pet, hives and solid ground |
+| `rescue.closure` | 封口就位，松手开始保护 | Loop joined. Release to start protecting |
+| `rescue.drawing` | 慢慢画，松手就开始 | Take your time. Release when ready |
+| `rescue.ink_ready` | 小小墨水，刚刚好 | A little ink goes a long way |
+| `rescue.ink_drawing` | 松手，就开始保护 | Release to start protecting |
+| `rescue.ink_empty` | 墨水用完，松手试试看 | Out of ink. Release to try it |
+| `rescue.ink_limited` | 借点地形，省点墨水 | Use the scenery. Save some ink |
+| `rescue.timer` | 还要守住 {seconds} 秒 | Keep safe for {seconds}s |
+| `rescue.hook` | 挂点 | Hook |
+| `rescue.hooked` | 已扣住 | Attached |
+| `rescue.leak` | 从这里钻进来了 | The bee got in here |
+| `rescue.win` | 护住啦！ | Safe and sound! |
+| `rescue.win_all` | {total} 关都守住啦！ | All {total} gardens are safe! |
+| `rescue.win_copy` | {petName} 今天也平安可爱。 | {petName} is safe, sound and adorable. |
+| `rescue.win_all_copy` | 小花园里的每一处，都有你的保护。 | You made every corner of the garden safe. |
+| `rescue.lose` | 哎呀，再试一次 | Oops! Try another line |
+| `rescue.lose_bee` | 蜜蜂从这里进来了，补好空隙再来。 | A bee found a way in. Try covering the gap. |
+| `rescue.lose_fall` | 挡住还不够，小屋也要站稳。 | The shelter needs to stay steady, too. |
+| `rescue.next` | 下一关 | Next garden |
+| `rescue.again` | 再逛一圈 | Play again |
+| `rescue.redraw` | 重新画 | Redraw |
+| `rescue.hint` | 提示 | Hint |
+| `rescue.close_hint` | 关闭提示 | Close hints |
+| `rescue.chapter` | 第 {level} 关 · {concept} | Garden {level} · {concept} |
+| `rescue.progress` | 已守护 {count} / {total} | {count} / {total} gardens protected |
+| `rescue.done` | 已完成 | Completed |
+| `rescue.pause` | 小花园暂停中 | Garden paused |
+| `rescue.pause_copy` | 回到页面后继续保护。 | Return to the game to keep protecting. |
+| `rescue.sound_on` | 开启音效 | Turn sound on |
+| `rescue.sound_off` | 关闭音效 | Turn sound off |
+| `rescue.rules` | 一笔画好 · 松手开始 · 守住 10 秒 | Draw one line · Release · Keep safe for 10 seconds |
+| `rescue.states` | 看看小表情 | Little moods |
+| `rescue.states_title` | 今天的小表情 | Deedee's little moods |
+| `rescue.states_copy` | 靠近会紧张，护住就开心。一起看看 {petName} 的小心情。 | A little nervous when bees get close, delighted when safe. Meet {petName}'s little moods. |
+| `rescue.calm` | 平平安安 | Safe and calm |
+| `rescue.scared` | 有一点害怕 | A little nervous |
+| `rescue.happy` | 护住啦！ | So happy! |
+| `rescue.stung` | 哎呀，重来 | Ouch! Try again |
+| `rescue.levels_title` | 换一片小花园 | Pick a little garden |
+| `rescue.close_states` | 关闭表情预览 | Close moods |
+| `rescue.close_levels` | 关闭关卡选择 | Close garden picker |
+| `rescue.choose_level` | 选择关卡 | Choose a garden |
+| `rescue.ink_label` | 剩余墨水 | Ink remaining |
+| `rescue.board_label` | 绘画区：按住拖动，一笔画出屏障，松手开始保护宠物 | Drawing area: hold and draw one barrier, then release to protect your pet |
+| `rescue.level.1.title` | 先护住 Deedee | Keep Deedee safe |
+| `rescue.level.1.concept` | 画一个能站稳的小屋 | Build a steady shelter |
+| `rescue.level.1.hint` | 从地面起笔，给 Deedee 搭个小屋。 | Start from the ground and draw a little shelter. |
+| `rescue.level.2.title` | 两边都来了 | Bees on both sides |
+| `rescue.level.2.concept` | 一起挡住两个方向 | Cover both directions |
+| `rescue.level.2.hint` | 左右都有蜜蜂，一笔护住两边。 | Bees are coming from left and right. Protect both sides. |
+| `rescue.level.3.title` | 小心，窄窄的台面 | A tiny place to stand |
+| `rescue.level.3.concept` | 挡住，也要站稳 | Keep it safe and steady |
+| `rescue.level.3.hint` | 既要挡住蜜蜂，也要让小屋站稳。 | Keep the bees out and your shelter steady. |
+| `rescue.level.4.title` | 借一片小屋檐 | Borrow a little roof |
+| `rescue.level.4.concept` | 借地形，少画一点 | Use the scenery |
+| `rescue.level.4.hint` | 屋檐和左墙已经挡住了，试着补上右边。 | The roof and left wall are ready. Try covering the right side. |
+| `rescue.level.5.title` | 斜坡上，慢一点 | Slow down on the slope |
+| `rescue.level.5.concept` | 让小屋顺着坡站稳 | Stay steady on a slope |
+| `rescue.level.5.hint` | 地面有点斜，右边的小石桩也能帮忙。 | The ground slopes. The little stone post can help. |
+| `rescue.level.6.title` | 借个挂钩 | A hook to help |
+| `rescue.level.6.concept` | 把保护罩挂起来 | Hang up your shelter |
+| `rescue.level.6.hint` | 线经过橙色挂点就会扣住，可以悬挂保护罩。 | Draw through the orange hook to hang your shelter. |
+| `rescue.level.7.title` | 窄台上的小屋檐 | A roof on a tiny ledge |
+| `rescue.level.7.concept` | 借屋檐，挡住两边 | Use the roof on both sides |
+| `rescue.level.7.hint` | 墨水不多，借用屋檐，再补上一条稳稳的边。 | Ink is limited. Borrow the roof and add a steady side. |
+| `rescue.level.8.title` | 斜坡上的小屋 | A shelter on the slope |
+| `rescue.level.8.concept` | 挂点、斜坡与两侧蜂群 | Hooks, slopes and bees |
+| `rescue.level.8.hint` | 台面又窄又斜，试着把小屋挂稳，再护住两边。 | The ledge is narrow and sloped. Hang your shelter and protect both sides. |
+| `rescue.level.9.title` | 屋檐下的侧袭 | Bees below the roof |
+| `rescue.level.9.concept` | 借右墙，挡住低处蜂群 | Use the right wall against low-flying bees |
+| `rescue.level.9.hint` | 蜂群从低处绕来，借右墙与屋檐，把左侧缺口补严。 | Bees are flying low. Use the right wall and roof, then cover the opening on the left. |
+| `rescue.level.10.title` | 偏心挂钩 | An off-center hook |
+| `rescue.level.10.concept` | 挂点偏右，小屋要平衡 | Balance a shelter from a hook on the right |
+| `rescue.level.10.hint` | 挂钩偏在右边，试着平衡两侧，让保护边垂得更深一些。 | The hook sits to the right. Balance both sides and extend the shelter a little farther down. |
+| `rescue.level.11.title` | 双钩吊桥 | A bridge with two hooks |
+| `rescue.level.11.concept` | 连过两个挂点，守住下方 | Use both hooks and protect from below |
+| `rescue.level.11.hint` | 一笔连过两个挂点，再把两侧向下延伸，别让蜜蜂从底下绕进来。 | Pass through both hooks in one line. Extend both sides down so bees cannot fly underneath. |
+| `rescue.level.12.title` | 绕过屋顶 | Around the rooftop |
+| `rescue.level.12.concept` | 屋顶挡路，两侧都要封住 | Go around the roof and cover both sides |
+| `rescue.level.12.hint` | 屋顶不能穿过。绕到它上方，连住两枚挂点，再护住两侧。 | You cannot draw through the roof. Go above it, connect both hooks, then protect both sides. |
+
+## 一起玩 · 海报游戏卡（2026-10-30）
+
+采用第 3 稿与两张独立无字背景。标题、说明、主按钮、成绩、连续开工、排行与通关进度均为真实组件，不烘焙进图片；保留旧完整成绩文案作为读屏与悬浮说明。小屏排行入口可仅显示图标，读屏仍使用完整「排行榜 / Leaderboard」。
+
+| Key | 中文 | English |
+| --- | --- | --- |
+| play.today_best_label | 今日最好 | Today's best |
+| play.streak_label | 连续开工 | Streak |
+| play.streak_days | {days} 天 | {days} days |
+| play.leaderboard_short | 排行榜 | Ranks |
+| play.rescue_progress_label | 已守护 | Protected |
+| play.rescue_progress_value | {count} / {total} 关 | {count} / {total} |
+
+## 毛孩子星球品牌（2026-10-31）
+
+| Key | 中文 | English |
+| --- | --- | --- |
+| planet.name | 毛孩子星球 | Paw Planet |
+| planet.tagline | 晒晒毛孩子，一起玩一会儿。 | Share your pets. Play together. |
+| identity.hint | 选择自己的身份，宠物、互动和游玩记录都在这里。 | Choose your profile to keep your pets, interactions, and game progress together. |
+
+登录页与三个主栏使用上述整体品牌；毛孩子全明星保留为原三消游戏名。登录页品牌图随语言切换，表单、按钮和说明均为组件文字。
+
+品牌改版同步：auth.login_hint → 输入你的四位数字密码，回到毛孩子星球。 / Enter your four-digit PIN to return to Paw Planet. 身份选择页按钮为继续，下一步仍走原 PIN 登录。
+
+## 2026-10-31 毛孩子美容台（暂名）
+
+只在社交为主改版开启时出现于「一起玩」。小费不是真钱，金额一律为「小费罐图标 + 数字」，不使用货币符号。宠物名保留原文。
+
+| Key | 中文 | English |
+| --- | --- | --- |
+| play.salon_title | 毛孩子美容台 | Pet Grooming Salon |
+| play.salon_own_pet_cover | {pet} 来做美容啦 | {pet} at the salon |
+| play.shop_own_pet_cover | {pet} 是毛孩子全明星 | {pet} in Pet All-Stars |
+| play.salon_subtitle | 按单洗护，一天一天把小店做大 | Groom to order and grow your shop day by day |
+| play.salon_start | 进店 | Enter |
+| play.salon_day_label | 营业 | Open |
+| play.salon_day_value | 第 {day} 天 | Day {day} |
+| play.salon_coins_label | 小费 | Tips |
+| play.salon_progress | 第 {day} 天，小费 {coins} | Day {day}, {coins} in tips |
+| salon.title | 美容台 | Salon |
+| salon.day | 第 {day} 天 | Day {day} |
+| salon.time_left | 剩余时间 | Time left |
+| salon.tips | 小费 | Tips |
+| salon.pause | 暂停 | Pause |
+| salon.paused | 暂停中 | Paused |
+| salon.resume | 继续营业 | Keep grooming |
+| salon.leave | 先离开，回来重开这一天 | Leave and restart this day later |
+| salon.leave_hint | 今天的进度不会保存，下次进店从这一天开头重新营业。 | Today's progress won't be saved. Next time you'll start this day over. |
+| salon.station.bath | 洗澡池 | Bath |
+| salon.station.dry | 吹风位 | Dryer |
+| salon.station.trim | 修剪台 | Trim Table |
+| salon.station.accessory | 配饰盒 | Accessories |
+| salon.step.bath | 洗澡 | Bath |
+| salon.step.spa | SPA | Spa |
+| salon.step.dry | 吹干 | Dry |
+| salon.step.trim | 修剪 | Trim |
+| salon.step.accessory | 配饰 | Accessory |
+| salon.hold.bath | 按住搓泡泡 | Hold to lather |
+| salon.hold.spa | 按住做 SPA | Hold for spa |
+| salon.hold.dry | 按住吹蓬松 | Hold to fluff |
+| salon.step_done | 完成！ | Done! |
+| salon.next_station | 下一步：{station} | Next: {station} |
+| salon.empty_station | 空着 | Free |
+| salon.locked_day | 第 {day} 天解锁 | Unlocks on day {day} |
+| salon.locked | 还没解锁 | Locked |
+| salon.move_here | 送到这里 | Bring here |
+| salon.style.round | 圆脸 | Round |
+| salon.style.square | 方脸 | Square |
+| salon.style.lion | 小狮子 | Lion |
+| salon.accessory.bow | 蝴蝶结 | Bow |
+| salon.accessory.scarf | 小围巾 | Scarf |
+| salon.waiting | 等候区 | Waiting Area |
+| salon.seat_empty | 空座位 | Empty seat |
+| salon.patience | {pet} 的耐心 | {pet}'s patience |
+| salon.goal | 今日目标 | Today's goal |
+| salon.goal_stars | 今日 {count} 星 | {count} stars today |
+| salon.combo | 连击 ×{count} | Combo ×{count} |
+| salon.perfect | 完美！ | Perfect! |
+| salon.release | 松手！ | Let go! |
+| salon.scene_unsupported | 这台设备暂时画不出 3D 小店，换个浏览器试试。 | This device can't draw the 3D salon. Try another browser. |
+| salon.settings | 设置 | Settings |
+| salon.trait.hasty | 急性子 | Hasty |
+| salon.trait.clean | 爱干净 | Neat freak |
+| salon.trait.regular | 熟客 | Regular |
+| salon.trait.vip | VIP | VIP |
+| salon.incident.bubbles | 泡泡溢出！快点掉泡泡 | Bubble overflow! Pop them! |
+| salon.incident.vip | VIP 到店！坐专座，等不了太久 | A VIP is here! Short on patience |
+| salon.incident.rain | 下雨啦，客人变多 | It's raining — more guests coming |
+| salon.incident.blocked | 洗澡池被泡泡淹了，清理中 | The tub flooded with bubbles — cleaning up |
+| salon.bath_blocked | 清理中 {seconds} 秒 | Cleaning · {seconds}s |
+| salon.pop_bubble | 点掉泡泡 | Pop bubble |
+| salon.angry | {pet} 等不及走了 | {pet} left upset |
+| salon.star_bonus | 星级奖励 +{bonus} | Star bonus +{bonus} |
+| salon.perfects | 完美松手 | Perfect releases |
+| salon.perfects_value | {count} 次 | {count} |
+| salon.max_combo | 最高连击 | Best combo |
+| salon.closed | 打烊啦 | Closed! |
+| salon.today_tips | 今日小费 | Today's tips |
+| salon.served | 服务客人 | Guests served |
+| salon.served_value | {count} 位 | {count} |
+| salon.good_rate | 好评率 | Happy rate |
+| salon.fastest | 最快一单 | Fastest order |
+| salon.fastest_value | {seconds} 秒 | {seconds}s |
+| salon.new_pets | 今天新认识的毛孩子 | New pets you met today |
+| salon.new_badge | 新 | New |
+| salon.to_shop | 去后台升级 | Go upgrade |
+| salon.next_day | 直接开下一天 | Start the next day |
+| salon.saving | 正在记账… | Counting tips… |
+| salon.save_failed | 日结没保存成功 | Couldn't save today's results |
+| salon.retry | 重试 | Retry |
+| salon.shop | 后台 | Back Office |
+| salon.back | 返回 | Back |
+| salon.open | 开门营业 · 第 {day} 天 | Open shop · Day {day} |
+| salon.opening | 正在开门… | Opening… |
+| salon.open_failed | 开门失败 | Couldn't open the shop |
+| salon.line.speed | 工位提速 | Speed |
+| salon.line.service | 新服务 | Services |
+| salon.line.waiting | 等候区 | Waiting Area |
+| salon.upgrade.speed1 | 泡泡加倍 | Extra bubbles |
+| salon.upgrade.speed1_desc | 洗澡、吹干都快一些 | Bathing and drying go a bit faster |
+| salon.upgrade.speed2 | 大功率吹风机 | Turbo dryer |
+| salon.upgrade.speed2_desc | 按住时间再缩短 | Shorter holds |
+| salon.upgrade.speed3 | 自动冲水 | Auto rinse |
+| salon.upgrade.speed3_desc | 洗得更快 | Faster baths |
+| salon.upgrade.speed4 | 金牌美容师 | Star groomer |
+| salon.upgrade.speed4_desc | 所有按住步骤只要一半时间 | Every hold takes half the time |
+| salon.upgrade.service1 | 修剪造型 | Trim styles |
+| salon.upgrade.service1_desc | 解锁修剪台：客人会要求圆脸、方脸或小狮子 | Unlock the trim table: guests ask for round, square, or lion cuts |
+| salon.upgrade.service2 | 蝴蝶结配饰 | Bow accessories |
+| salon.upgrade.service2_desc | 解锁配饰盒，单价更高 | Unlock the accessory box for higher prices |
+| salon.upgrade.service3 | 小围巾配饰 | Scarf accessories |
+| salon.upgrade.service3_desc | 配饰盒新增围巾款 | Adds scarves to the accessory box |
+| salon.upgrade.service4 | SPA 香氛 | Spa scents |
+| salon.upgrade.service4_desc | 新服务：按住更久，小费更高 | New service: hold longer for bigger tips |
+| salon.upgrade.waiting1 | 加一张椅子 | Extra chair |
+| salon.upgrade.waiting1_desc | 等候区多一个座位 | One more seat in the waiting area |
+| salon.upgrade.waiting2 | 零食台 | Snack bar |
+| salon.upgrade.waiting2_desc | 客人更有耐心 | Guests are more patient |
+| salon.upgrade.waiting3 | 再加一张椅子 | Another chair |
+| salon.upgrade.waiting3_desc | 等候区再多一个座位 | Yet another waiting seat |
+| salon.upgrade.waiting4 | 小电视 | Little TV |
+| salon.upgrade.waiting4_desc | 客人耐心大幅提升 | Guests get much more patient |
+| salon.owned | 已解锁 | Owned |
+| salon.open_on_day | 第 {day} 天开放 | Opens on day {day} |
+| salon.need_previous | 先解锁上一级 | Unlock the previous level first |
+| salon.buy_failed | 没买成，请重试 | Couldn't buy that, please retry |
+| salon.level | {level}/{max} | {level}/{max} |
+| salon.load_failed | 美容台没读到 | Couldn't load the salon |
+

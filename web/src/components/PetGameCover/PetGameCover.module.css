@@ -1,0 +1,35 @@
+.scene { position: relative; width: 100%; height: 100%; overflow: hidden; }
+.scene[data-variant='shop'] {
+  --cover-pet-left: var(--shop-poster-pet-left);
+  --cover-pet-top: var(--shop-poster-pet-top);
+  --cover-pet-width: var(--shop-poster-pet-width);
+  --cover-pet-baseline: var(--shop-poster-pet-baseline);
+  --cover-pet-mask: none;
+}
+.scene[data-variant='salon'] {
+  --cover-pet-left: var(--salon-poster-pet-left);
+  --cover-pet-top: var(--salon-poster-pet-top);
+  --cover-pet-width: var(--salon-poster-pet-width);
+  --cover-pet-baseline: var(--salon-poster-pet-baseline);
+  --cover-pet-mask: var(--salon-poster-pet-mask);
+}
+.background, .foreground { display: block; width: 100%; height: 100%; object-fit: contain; }
+.personalized { position: absolute; inset: 0; visibility: hidden; }
+.personalized[data-ready='true'] { visibility: visible; }
+.pet {
+  position: absolute;
+  left: var(--cover-pet-left);
+  top: var(--cover-pet-top);
+  width: var(--cover-pet-width);
+  height: auto;
+  object-fit: contain;
+  mask-image: var(--cover-pet-mask);
+  transform: translateY(calc(var(--cover-pet-baseline) - var(--cover-pet-alpha-bottom)));
+}
+.foreground {
+  position: absolute;
+  inset: 0;
+  mask-image: var(--salon-poster-foam-mask);
+  mask-size: var(--salon-poster-foam-width) 100%;
+  mask-repeat: no-repeat;
+}

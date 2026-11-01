@@ -1,0 +1,90 @@
+.card {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--card);
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.title {
+  flex: 1;
+  margin: 0;
+  font-size: var(--text-lg);
+}
+
+.titles {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  min-height: var(--touch-target);
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-bold);
+  color: var(--fg-muted);
+  cursor: pointer;
+}
+
+.titles:disabled {
+  cursor: default;
+}
+
+.progress {
+  display: grid;
+  gap: var(--space-1);
+  font-size: var(--text-sm);
+  color: var(--fg-muted);
+}
+
+.stickers {
+  display: flex;
+  justify-content: space-between;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stickers img {
+  width: var(--home-album-sticker);
+  height: var(--home-album-sticker);
+  object-fit: contain;
+  opacity: var(--album-silhouette-opacity);
+}
+
+.stickers img[data-collected] {
+  opacity: 1;
+}
+
+.link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: var(--touch-target);
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: var(--weight-bold);
+  color: var(--color-brand);
+  cursor: pointer;
+}
+
+.note {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--fg-muted);
+}
+
+.titles:focus-visible,
+.link:focus-visible {
+  outline: 3px solid var(--accent);
+}

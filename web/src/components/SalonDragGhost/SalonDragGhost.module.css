@@ -1,0 +1,10 @@
+.ghost {
+  position: fixed;
+  z-index: 50;
+  width: var(--salon-guest-ring-sm);
+  height: var(--salon-guest-ring-sm);
+  object-fit: contain;
+  filter: var(--shadow-float);
+  pointer-events: none;
+  transform: translate(-50%, -60%) rotate(-6deg) scale(1.1);
+}

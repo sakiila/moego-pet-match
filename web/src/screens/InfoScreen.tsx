@@ -17,10 +17,12 @@ export interface InfoScreenProps {
   /** 打开后直接展开一般删除申请（从页尾「资料删除申请」进入）。 */
   openRemoval?: boolean;
   loadRequests?: (playerId: string) => Promise<DeletionRequestView[]>;
+  /** 社交为主改版生效：说明按宠物与主人公开的规则展示。 */
+  community?: boolean;
 }
 
 /** 完整信息使用说明 + 一般删除申请入口与本人申请的简单状态（待处理 / 已处理）。 */
-export function InfoScreen({ player, onBack, openRemoval = false, loadRequests = api.getDeletionRequests }: InfoScreenProps) {
+export function InfoScreen({ player, onBack, openRemoval = false, loadRequests = api.getDeletionRequests, community = false }: InfoScreenProps) {
   const { t } = useI18n();
   const [requests, setRequests] = useState<DeletionRequestView[]>([]);
   const refresh = useCallback(async () => {
@@ -41,7 +43,7 @@ export function InfoScreen({ player, onBack, openRemoval = false, loadRequests =
   return (
     <main className={styles.screen}>
       <BrandHeader heading={t('info.full.title')} onBack={onBack} />
-      <InfoSections />
+      <InfoSections community={community} />
       {requests.length > 0 && (
         <div className={styles.list} data-testid="my-requests">
           {requests.map((r) => (

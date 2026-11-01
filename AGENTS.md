@@ -114,3 +114,15 @@ codex exec -m gpt-6-sol -s workspace-write -C /Users/bob/WebstormProjects/moego-
 用户提供爪印簿三状态设计稿，明确要求按原图做元素组件裁切、不要手绘并修改代码。本轮 11 个小图形允许直接提取：橙色实心爪印、四个留言图标、已回爪描边爪印、灰色爪印、选中圆勾、展开箭头、详情入口箭头和关闭叉号。原始附件与像素保留记录在 `assets/icons/pet-paw-book-original-v1/`，透明母版在 `masters/18-pet-paw-book/`，经统一 `Icon` 使用；不得用 SVG 重绘替代。此授权仅限本轮列明图形，文字、按钮底色和布局继续为组件。
 
 同日用户要求重新设计并选择实际显示的第 2 稿“宠物小动作” `design/concepts/pet-paw-icons-playful-v1.png`。沿用原图裁切要求，当前 11 枚母版更新为该稿的高清提取；来源与校验在 `assets/icons/pet-paw-icons-playful-original-v1/`。旧母版移入 `assets/icons/pet-paw-book-original-v1/masters/` 留档，两个版本的原图均保留。
+
+## 2026-10-30 社交为主改版底部栏图标授权
+
+用户选定 `design/concepts/social-first-tab-icons-v1.png` 并明确授权按原图裁切。社区、一起玩、我家三枚图标的未选中与选中两态共 6 个透明母版在 `masters/22-social-tabs/`，来源与像素记录在 `assets/icons/social-tabs-original-v1/`，经统一 `Icon` 使用；栏名文字仍为组件。此授权仅限这 6 枚图标，改版各页面图稿仍只作视觉参考，不切图。
+
+## 2026-10-31 毛孩子美容台图标授权
+
+用户选定 `design/concepts/salon-icons-v2.png` 并明确授权按原图裁切。18 枚图标（洗澡池、吹风位、修剪台、配饰盒、等候长椅、小费罐、日历、圆脸、方脸、小狮子、蝴蝶结、小围巾、SPA 香氛、锁、暂停、好评、客人数、秒表）的透明母版在 `masters/23-salon/`，来源与像素记录在 `assets/icons/salon-original-v1/`，经统一 `Icon` 使用；名称文字与金额仍为组件。此授权仅限这 18 枚图标，美容台页面图稿（`salon-day/summary/shop-v2`）仍只作视觉参考，不切图。
+
+## 2026-10-31 美容台游戏展示卡裁切授权
+
+用户选定 `design/concepts/salon-showcase-v2.png`，明确要求按原稿裁切并替换中英文游戏展示卡。本次只裁取独立洗澡、吹干插画，母版、裁框与像素校验在 `assets/illustrations/salon-game-card-original-v1/`；标题、副标题、数值、按钮、边框和布局仍由 `GameCard` 与 i18n 实现，不裁取为界面图片。本授权仅限该展示卡插画。

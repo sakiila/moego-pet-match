@@ -1,0 +1,27 @@
+Reference images supplied to built-in image_gen:
+1. design/concepts/salon-3d-v1.png
+2. assets/pets/stickers-b-head-active-v1/512/pet_00f82b642257.png
+3. assets/pets/stickers-b-head-active-v1/512/pet_1710a8cbe992.png
+4. assets/pets/stickers-b-head-active-v1/512/pet_561d651e5d2c.png
+5. assets/pets/stickers-b-head-active-v1/512/pet_7104fa8cdaea.png
+
+Generation prompt:
+Use case: stylized-concept. Asset: polished mobile portrait 3D isometric game concept image, version 2 of "毛孩子美容台"; extra-tall portrait canvas matching reference Image 1 aspect ratio approximately 853:1843 (about 0.46 width/height).
+
+Input roles: Image 1 is the composition, camera angle, warm cream/orange MoeGo brand palette, and top UI layout reference. Images 2–5 are the visual reference for the actual pet stickers: realistic photographic animal HEAD cutouts, transparent surroundings and crisp thick white sticker border. Use these sticker-head identities/style in the scene. Generate a new coherent image, preserving Image 1's overall composition.
+
+Scene and composition: a clean low-poly isometric little grooming shop. Keep the same top flat UI strip with "毛孩子美容台" title, day calendar "第3天", countdown, tip jar and pause button; below it "今日目标" progress bar with three stars and "连击×3" badge. Beneath, four clearly separate 2x2 service stations; the foreground has a wooden waiting bench. Furniture is made of simple rounded blocks with smooth matte cream, orange, pale blue and light wood surfaces, soft daylight, pleasant ambient occlusion. Minimal props: upper-left bath with bubbles, upper-right upright dryer with a few airflow lines, lower-left trimming table with scissors, lower-right accessory station with one bow rack. Wall has only 1–2 plants and a small MoeGo paw mark. Remove chalkboard writing, towel rail, window landscape, rolling cart, and excessive clutter.
+
+Pet representation is crucial: every pet is ONLY a realistic head sticker cutout, with visible thick white outline, placed vertically on a small circular wooden display base/stand. No body, paws, torso, limbs, animal figurine or cartoon redraw. The head sticker is slightly tilted as if wobbling; each base makes a soft contact shadow. Use the realistic photographic head style of Images 2–5, not the cartoon animals of Image 1.
+
+Three service stations occupied: 豆豆 at bath, Mochi at dryer, 年糕 at trim table. Above each active pet is an obvious concentric DOUBLE ring: outer ring patience (green through yellow toward red), inner ring blue service progress filled around 60%, and a clearly distinct short GOLD highlight arc at the 80–100% position of the inner progress ring for the perfect zone. Beneath each ring a rounded name badge with exact text "豆豆", "Mochi", or "年糕". Next to each occupied pet name badge is a tiny unobtrusive receipt showing just three step icons, with completed steps green-checked; receipts do not cover pets or workstations. No big clipboard overlay.
+
+Foreground bench: two other head stickers sit on small wood stands, each with ONLY a small SINGLE patience ring and an exact short label "急性子" or "常客". A third head sticker named "Lucky" is visibly being dragged by a single white glove fingertip from the golden VIP bench seat toward the EMPTY lower-right accessory station. Show the sticker stand lifted slightly and a dashed orange curved trajectory from the VIP seat to that station, with arrow pointing to the empty station. The empty accessory tabletop has a soft bright landing halo and subtle "放这里" feeling. Keep the bench and all four stations readable; no order panel occludes any station. Lucky can have a small simple name tag, but no service progress ring yet.
+
+UI image should be understandable at mobile size. Text must be legible, precisely written Chinese and English as specified; no garbled glyphs, no extra copy. Soft playful game-render lighting, charming but restrained. No human characters (a floating glove cursor is okay), no photographic room background, no full-body animals, no busy decorations.
+
+Final targeted edit input:
+design/concepts/salon-3d-v2.png (first generation before the edit)
+
+Final targeted edit prompt:
++Edit the supplied generated salon concept image. Change ONLY the three large circular status indicators above the occupied bath, dryer, and trim pets. Each must clearly show TWO concentric independent progress tracks: OUTER track is patience, thick and changing from green through yellow to a little red, with an unfilled neutral segment; INNER track is blue service progress filled to visibly about 60% of its circumference, with the remaining track pale neutral. On the INNER track, mark the 80%–100% range with a distinct narrow GOLD highlight arc denoting the perfect zone. The gold zone should be visible without reading text. Keep the small single-ring indicators on the bench exactly as they are. Preserve every other pixel-level element as closely as possible: 853:1843 portrait ratio, pet head cutouts and their wooden bases, exact Chinese and English text, top UI, three occupied workstations, empty lower-right accessory station, VIP-to-station dashed drag trajectory and glove, small receipt cards, furnishings, colors, lighting and composition. No new text, no full-body animals.

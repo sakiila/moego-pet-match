@@ -1,0 +1,39 @@
+{
+  "version": "poster-backgrounds-v1",
+  "created": "2026-10-30",
+  "generator": "Codex built-in image_gen",
+  "selectedDesign": "design/concepts/play-game-cards-posters-v1.png",
+  "purpose": "Two standalone text-free game card illustrations; no page screenshot crops",
+  "overlay": "Titles, subtitles, buttons, score, streak, ranking and progress remain live components with zh/en i18n",
+  "imageReview": "Both images visually checked: no lettering or baked UI; full pet heads; top-left negative space",
+  "images": [
+    {
+      "file": "shop-background-v1.png",
+      "prompt": "shop-background-v1-prompt.txt",
+      "width": 1448,
+      "height": 1086,
+      "sha256": "49f9bf3f48482e471a118f04204ccd0172193e3f68222a83d99f24adac9c1df6",
+      "web": {
+        "file": "web/src/ui/art/game-cards-poster-v1/shop.webp",
+        "width": 1000,
+        "height": 750,
+        "quality": 92,
+        "processing": "Proportional resize and WebP encoding only; no cropping, text, or UI baked into artwork"
+      }
+    },
+    {
+      "file": "rescue-background-v1.png",
+      "prompt": "rescue-background-v1-prompt.txt",
+      "width": 1448,
+      "height": 1086,
+      "sha256": "f776a5d8da14c21eb72c7163703ddb72f85ed925983dc228a9afd7dc8516f9fe",
+      "web": {
+        "file": "web/src/ui/art/game-cards-poster-v1/rescue.webp",
+        "width": 1000,
+        "height": 750,
+        "quality": 92,
+        "processing": "Proportional resize and WebP encoding only; no cropping, text, or UI baked into artwork"
+      }
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { api } from '../api/client';
 import type { ColleagueResult } from '../api/types';
-import { BrandHeader } from '../components/BrandHeader/BrandHeader';
+import { IdentityLayout } from '../components/IdentityLayout/IdentityLayout';
 import { ColleagueCard } from '../components/ColleagueCard/ColleagueCard';
 import { InfoSummary } from '../components/InfoSummary/InfoSummary';
 import { PinLogin } from '../components/PinLogin/PinLogin';
@@ -65,17 +65,15 @@ export function IdentityScreen({ onConfirm, onInfo, search = api.searchRoster, i
   const results = state.kind === 'ok' ? state.results : [];
 
   if (signingIn) return (
-    <main className={styles.screen}>
-      <BrandHeader title="game" tagline="access.subtitle" />
+    <IdentityLayout>
       <PinLogin key={signingIn.userId} colleague={signingIn} loadState={api.getLoginState} submit={api.signIn}
         onSuccess={onConfirm} onBack={() => setSigningIn(null)} />
       <InfoSummary />
-    </main>
+    </IdentityLayout>
   );
 
   return (
-    <main className={styles.screen}>
-      <BrandHeader title="game" tagline="access.subtitle" />
+    <IdentityLayout>
       <section className={styles.stack}>
         <h2 className={styles.sectionTitle}>{t('identity.title')}</h2>
         <p className={styles.muted}>{t('identity.hint')}</p>
@@ -100,7 +98,6 @@ export function IdentityScreen({ onConfirm, onInfo, search = api.searchRoster, i
         </div>
         {selected && <SelectedLine name={selected.name} template={t('identity.selected', { playerName: '\u0000' })} />}
       </section>
-      <div className={styles.grow} />
       <InfoSummary />
       <Button size="lg" block iconName="open-shop-white" disabled={!selected} onClick={() => selected && setSigningIn(selected)} data-testid="identity-confirm">
         {selected ? t('identity.confirm', { playerName: selected.name }) : t('identity.choose_first')}
@@ -112,7 +109,7 @@ export function IdentityScreen({ onConfirm, onInfo, search = api.searchRoster, i
           ]}
         />
       )}
-    </main>
+    </IdentityLayout>
   );
 }
 

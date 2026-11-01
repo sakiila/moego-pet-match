@@ -19,6 +19,8 @@ export interface SocialPostCardProps {
   onComments: () => void;
   /** 点头像或名字查看玩家卡片。 */
   onAuthor?: (person: SocialPerson) => void;
+  /** 社交为主改版：点关联宠物进入宠物主页；不传时标签不可点。 */
+  onPet?: (petId: string) => void;
 }
 export function SocialPostCard({
   post,
@@ -31,6 +33,7 @@ export function SocialPostCard({
   onReaction,
   onComments,
   onAuthor,
+  onPet,
 }: SocialPostCardProps) {
   const { t, locale } = useI18n();
   // 列表只放首张，详情按原比例逐张展示。
@@ -88,12 +91,17 @@ export function SocialPostCard({
           </a>
         </p>
       )}
-      {post.pet && (
+      {post.pet && (onPet ? (
+        <button type="button" className={styles.petTag} onClick={() => onPet(post.pet!.id)}>
+          {post.pet.stickerSrc && <img src={post.pet.stickerSrc} width={24} height={24} alt="" />}
+          {post.pet.name}
+        </button>
+      ) : (
         <span className={styles.petTag}>
           {post.pet.stickerSrc && <img src={post.pet.stickerSrc} width={24} height={24} alt="" />}
           {post.pet.name}
         </span>
-      )}
+      ))}
       <SocialReactions
         reactions={post.reactions}
         counts={post.reactionCounts}

@@ -39,6 +39,32 @@
 
 ## 选定展示文件
 
+2026-11-01 用户确认社区「今日来串门」卡片：[预览 v1](concepts/community-visitor-card-v1.png)，[完整提示词](concepts/community-visitor-card-v1-prompt.txt)。替代社区原「今日主角」卡片：白底浅橙描边、左侧宠物贴纸、右侧名字与主人、橙色主页入口，底部细分隔线、邀请语与「打个招呼」。排班台词与对白气泡移除；不展示尚未解锁的主人说。贴纸和图标继续复用已入库素材，卡片、文字、分隔线和按钮均为组件，不切图。宠物按社区推荐规则选取并与时间线推荐去重，打招呼进入对应主页的爪印区。当前本地接入；浏览器截图、手机端视觉对比和点击验收受浏览器禁用及电脑锁定阻塞，未推送上线。
+
+2026-11-01 按用户后续要求，两张游戏封面的自家宠物改为每次进入「一起玩」时分别随机抽取：共用一次宠物列表读取，但有多只时两张卡选择不同宠物，只有一只时共用，停留期间保持稳定；刷新或离开后重新进入会再次随机。仅改变选择时机与方式，既有头像合成、身份隔离与完整兜底图不变，详见 GAME_FLOW。
+
+2026-10-31 按用户要求，毛孩子全明星与美容台两张封面统一优先使用当前登录身份的自家宠物头像；无宠物或读取 / 图片失败时显示各自原版兜底。共用 `PetGameCover` 的加载、失败和透明下缘适配，宠物选择 / 身份切换规则见 GAME_FLOW。全明星右侧空位背景以原内容插画为参考，使用内置 ImageGen 单独移除大狗主角并补全场景；母版、完整提示词与来源在 `assets/illustrations/shop-game-card-personalized-v1/`，派生 `shop-empty-v1.webp`。左侧猫咪与背景小棋子不做动态替换；美容台沿用已确认空浴盆背景和泡泡遮挡。原版海报保留作兜底，不从页面截图切取 UI；卡片尺寸与中英文布局保留。英文全站字标继续使用已确认 `wordmark-en-v5.webp`。
+
+2026-10-31 按用户后续要求收紧「一笔护崽」图一布局，扩大实际绘画区，去掉 emoji 与字体符号装饰：顶部缩至 56px，底部合并为重画 / 提示 / 小表情一条操作栏，关卡提示、规则及本机说明移入可打开的提示面板。灯泡、爪印、胜负标记、前进 / 重试、完成勾与关闭使用 SVG 小图形；保留原宠物内容素材与统一 Icon 返回图标。画布继续按 390:560 等比显示，不调整关卡或物理坐标。390×700 下实际画布约由 281×403 增至 359×515，390×844 下为 390×560。沿用原图一作基础视觉参考，不新增切图。
+
+2026-10-31 用户选定「一笔护崽」竖屏适配预览图一：[通透画布 v1](concepts/pet-rescue-portrait-open-v1.png)。合并返回、标题与音效所在的顶部一行，关卡与目标同行，墨水条置于绘画区上方；移除游戏外框，底部使用整宽「重新画」、小表情入口、规则与本机保存说明。画布仍按 390:560 等比呈现，宠物、蜂巢和地形使用原关卡坐标与实际比例，不照搬预览图放大的宠物头像。边缘植物以独立 ImageGen 透明插画生成，母版、完整提示词与来源记录在 `assets/illustrations/pet-rescue-portrait-v1/`，不从页面预览图裁切；文字、按钮、进度条与地形仍为组件 / Canvas。中英文与短屏、横屏共用同一布局。本条记录图稿选定及本地适配，浏览器验收与上线状态以最新验收记录为准。
+
+2026-10-31 美容台海报新增当前身份的自家宠物展示：背景在 `assets/illustrations/salon-game-card-personalized-v4/`，左侧宠物使用已入库透明贴纸实时叠加，前景泡泡遮住头像下缘；右侧猫咪与文字布局保留。没有自家宠物或加载失败时使用 v3 Marley 海报，多宠家庭选择规则见 GAME_FLOW。当前本地接入，未上线。
+
+同日按用户反馈修正宠物底部融合，用户已确认并要求替换：当前正式采用柔和 alpha 遮挡，头像略缩小并按可见下缘对齐浴盆，避免遮住嘴和下巴；美容台动态封面文字区放宽，英文避开耳尖。原贴纸与背景图不改，按运行时遮罩显示，以保持跟随当前身份的自家宠物切换；卡片高度不变。已替换到本地中英文卡片，未上线。
+
+2026-10-31 按用户要求将美容台海报左侧 Deedee 换成其他宠物：当前采用 Marley（Rachel Shaw 家的黑色狗狗），身份参考为已入库贴纸 `pet_5746e9824aff`。母版、提示词与来源记录在 `assets/illustrations/salon-game-card-marley-v3/`，网页改为 `salon-v3.webp`；右侧猫咪、场景与中英文组件布局沿用。旧版保留，未推送上线。
+
+2026-10-31 美容台展示卡进一步按用户截图修正：要求插画铺满海报区、文字叠在图上。当前改用 `assets/illustrations/salon-game-card-fullbleed-v2/salon-background-v2.png`（内置 ImageGen 延展店内背景，非逐像素裁切），网页为 `salon-v2.webp`。移除上一版纯色大留白，沿用其他游戏的 4:3 海报和中英文组件覆盖；卡片总高不增加。原裁切版本留档。
+
+2026-10-31 用户选定[美容台紧凑展示卡 v2](concepts/salon-showcase-v2.png)，授权按原图裁切并接入中英文。独立洗护插画与裁切记录在 `assets/illustrations/salon-game-card-original-v1/`，网页使用 `salon.webp`；复用前两款游戏的海报卡组件与 4:3 插画容器，标题、说明、进度、小费和入口均为实时组件。保留当前「进店 / Enter」进入升级后台的语义。v1 整屏稿留档，未推送上线。
+
+2026-10-31 用户选定毛孩子美容台（暂名）v2：[营业中](concepts/salon-day-v2.png)、[打烊日结](concepts/salon-summary-v2.png)、[后台升级](concepts/salon-shop-v2.png)。v2 去掉营业页大标题与后台插画横幅，金额一律为「小费罐图标 + 数字」（不使用 ¥ 等货币符号，游戏内小费不是真钱），「双人浴盆」移出新服务并以「小围巾配饰」替代；v1 留档。实现时 Logo 用原素材，小费罐统一为一枚图标，工位背景简化为代码卡片；小图形来自用户选定并授权裁切的[美容台图标集 v2](concepts/salon-icons-v2.png)（18 枚，母版 `masters/23-salon/`，来源见 `assets/icons/salon-original-v1/`）；梳子、剪刀、吹风机、时钟复用已有图标。规则见[美容台方案](reviews/2026-10-30-grooming-salon/PROPOSAL.md)；本条只记录图稿选定，尚未实现。
+
+2026-10-31 美容台第二轮参考稿：[营业中 v3](concepts/salon-day-v3.png)（圆环进度与金色完美区、宠物名、服务单打勾、今日目标三星、连击胶囊、小脾气标签、拖拽态）与[趣味动效分镜 v1](concepts/salon-fun-v1.png)（泡泡、完美松手、吹干、修剪成功 / 选错、小费飞走、连击、生气离开、三种小插曲）。只作视觉参考、不切图：圆环、星、泡泡、风线、闪光与黑气均为代码实现，勾复用图标库 `selected-check`，遵守「减少动态效果」。
+
+2026-10-30 用户选定社交为主改版 v2：[社区](concepts/social-first-community-v2.png)、[宠物主页](concepts/social-first-pet-profile-v2.png)、[我家](concepts/social-first-myhome-v2.png)、[我家 · 无宠物](concepts/social-first-myhome-nopet-v2.png)、[一起玩](concepts/social-first-play-v2.png)，底部三栏图标以[图标稿 v1](concepts/social-first-tab-icons-v1.png)为准（社区气泡爪印、一起玩手柄爪印、我家房子爱心；未选中炭黑描边白填充，选中橙色填充带动势线）。v1 五张留档；v2 修正了爪印簿只允许固定短句和同事身份、主人只能回爪不能回文字，并统一底部栏。图稿中的 Logo、宠物贴纸、阵营徽记、宠物小动作图标均为近似画法，实现时复用已入库原素材；活动卡的「猫派」以线上「喵派 / 汪派」文案为准；页面标题字重统一由组件决定。一起玩底部「更多小游戏筹备中」虚线卡按用户要求实现（`ComingSoonCard`，由小游戏注册表的开关控制）。底部栏图标进入图标库的方式待用户确认。规则与执行顺序见[社交为主改版方案](reviews/2026-10-30-social-first/PROPOSAL.md)；本条只记录图稿选定，尚未实现。
+
 2026-10-27 用户选定第 2 稿紫夜南瓜方向，随后确认取消全部帽子的[游戏页 v2](concepts/halloween-purple-night-v2.png)、[首页 v2](concepts/halloween-home-purple-night-v2.png)、[结算页 v2](concepts/halloween-report-purple-night-v2.png)与[排行榜 v3](concepts/halloween-leaderboard-purple-night-v3.png)，并明确授权按图切图适配。2026-10-28 已完成本地组件接入与浏览器验收：仅边角夜景、南瓜与空店框精确裁切，宠物/Logo/已有图标/字形复用，文字、按钮、小票、进度、棋格与名次保持真实组件。来源、alpha掩码与像素校验见[素材包](../assets/illustrations/halloween-purple-night-v1/README.md)；[实施入口与配置](reviews/2026-10-27-halloween/IMPLEMENTATION.md)、[原静态复核](reviews/2026-10-27-halloween/AUDIT.md)及[最新实装验收](../design-qa.md)分别记录当前阶段。上线后用户明确改为北京时间10/28 00:00至11/2 00:00，更新后立即生效、结束自动恢复原主题；活动标签从实际结束时间格式化，不再显示旧的“限时3天”；图稿及演示的姓名、成绩、店长、日期与版号不代表线上实况。旧带帽/宽幅稿仅留过程存档。发布结论以Actions与线上检查回执为准。
 
 2026-10-26 用户确认「毛孩子动态」设计并要求继续。当前选定六组图稿：[浏览与详情](concepts/pet-social-browse-v2.png)、[发布与我的动态](concepts/pet-social-publish-v2.png)、[消息与大图](concepts/pet-social-activity-v2.png)、[门店入口与身份建议](concepts/pet-social-entry-v2.png)、[边界状态](concepts/pet-social-states-v2.png)、[新增图标](concepts/pet-social-icons-v1.png)。现已完成独立演示及真实接口本地联调。演示模式仍只存在本机浏览器；真实模式写隔离的本地库，并只读同步指定 Slack 频道，不写回、不部署。真实模式复用游戏 PIN 登录，原独立 Slack 验证页为建议稿。新界面与图标按组件和 SVG 实现，不从整页图稿切取。计划和边界见 [实施阶段](reviews/2026-10-26-pet-social-wall/IMPLEMENTATION.md)。
@@ -51,6 +77,8 @@
 
 | 页面 | 文件 | 设计重点 |
 | --- | --- | --- |
+| 一起玩 · 游戏卡海报版 | [play-game-cards-posters-v1.png](concepts/play-game-cards-posters-v1.png) | 2026-10-30 用户选定实际显示的第 3 稿，先制作无文字背景；两张独立插画与提示词保存于 `assets/illustrations/play-game-cards-poster-v1/`。无字背景已接入 GameCard 海报外观；标题、说明、按钮、成绩、排行与进度全部使用组件和中英文 i18n，长文案自然增高，本地验收完成，未推送上线。 |
+| 一笔护崽 · 花园与四状态 | [pet-rescue-garden-states-v1.png](concepts/pet-rescue-garden-states-v1.png) | 2026-10-30 用户选定；宠物缩小、保留画线空间。Deedee 平静／害怕／开心／被叮、蜜蜂与蜂巢母版和提示词在 `assets/illustrations/pet-rescue-garden-v1/`；展示版等比导出。地面、背景、挂点、线条和 UI 均为代码，不从概念稿切图。已接入一起玩，当前本地验收，不代表部署。 |
 | 猫派 vs 狗派周徽记与冠军徽章 | [四枚素材 v1](concepts/catdog-week-icons-v1.png) | 2026-10-27 用户选定；橙色尖耳喵派、蓝色垂耳汪派，冠军版增加彩虹边框与金色皇冠。由内置 ImageGen 生成，按原图提取为 8 个透明 PNG 母版，经统一 Icon 使用；[提示词](concepts/catdog-week-icons-v1-prompt.txt)、[提取与 SHA-256 记录](../assets/icons/catdog-week-original-v1/manifest.json)。390 × 844 下检查中英文陈列状态、18px 标签与 72px 选边卡；本条仅记录素材选定与本地验证，生产迁移和部署另行核验。 |
 | 宠物爪印簿图标 · 宠物小动作 | [实际第 2 稿](concepts/pet-paw-icons-playful-v1.png) | 2026-10-26 用户选择；蓝猫、摸头、推球、抱心与 7 枚状态/控件图标，全部按原图裁切为透明 PNG，经统一 Icon 使用；[来源与像素校验](../assets/icons/pet-paw-icons-playful-original-v1/README.md)。四个互动图标为 40px，收紧按钮内部竖向留白；文字和底色仍是组件，旧小切图与原稿留档 |
 | 宠物爪印簿 | [三状态 v2](concepts/pet-paw-book-v2.png) | 2026-10-26 用户认可方向并要求继续实现；详情卡下独立入口、四种短句、主人一键回爪、游戏内未读提示。同事与主人共用白底 Sheet，保留原宠物卡翻面。用户后续明确要求原图裁切、不要手绘；11 枚小图形已按附件提取透明 PNG，经统一 Icon 使用，文字与底色仍为组件；[提取来源与像素记录](../assets/icons/pet-paw-book-original-v1/README.md)；[规则与实现](reviews/2026-10-26-pet-paw-book/PROPOSAL.md) |
@@ -515,3 +543,9 @@ Do not change any other words or content. Do not introduce success/approval/publ
 用户选定 [举爪击掌 v1](concepts/player-likes-high-five-v1.png)，要求直接按原图切图、去底为 PNG 后接入，不重绘。两份原尺寸透明母版在 `assets/icons/library-original-png-v2/masters/17-player-likes/`，来源图、裁切框、SHA256 与不透明 RGB 保留验证在 [提取记录](../assets/icons/player-likes-original-v1/README.md)。
 
 采用姓名下方点赞栏、首页头像左侧数量胶囊。未赞使用原图橙色轮廓举爪，已赞与本人数量使用原图黑描边举爪；按钮、数量、文字和卡片均为组件。点赞永久一次、不能自己点赞、不能取消；不新增排行榜行内按钮。概念图中的例名、成绩和数量仅用于展示，实际状态取自 API。
+
+## 毛孩子星球品牌（2026-10-31 · 选定展示文件）
+
+用户选定第2版 [paw-planet-neighbors-v1.png](concepts/paw-planet-neighbors-v1.png)，授权精修中英字标、调整背景裁切并本地接入登录页和三个主栏。
+
+独立生成字标母版与无字背景位于 `assets/illustrations/paw-planet-brand-v1/`；派生 WebP 位于 `web/src/ui/art/paw-planet-v1/`。新 PlanetWordmark 负责按语言切换字标；IdentityLayout 组合独立背景与真实登录表单。背景不包含文字或登录框，不从整页稿切取界面。紧凑字标通过 BrandHeader 使用，共用原身份菜单；游戏内旧品牌与卡片玩法名称不替换。本地接入不代表部署。

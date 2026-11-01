@@ -31,3 +31,6 @@ server/.store/
 tools/promo-video/public/recordings/
 tools/promo-video/out/
 tools/promo-video/public/assets/
+
+# 小游戏运行包由 web/scripts/build-mini-games.mjs 在 predev/prebuild 生成
+web/public/mini-games/

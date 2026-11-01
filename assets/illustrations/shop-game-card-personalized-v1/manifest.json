@@ -1,0 +1,11 @@
+{
+  "source": "/Users/bob/.codex/generated_images/01a191a6-95a5-7c92-802d-8ed9e5709bec/exec-1b8d7bfb-2547-45ab-9ecc-b4c13356a95c.png",
+  "reference": "web/src/ui/art/game-cards-poster-v1/shop.webp",
+  "method": "Built-in ImageGen edit: remove large foreground dog only, retain companion cat and board",
+  "size": [
+    1448,
+    1086
+  ],
+  "output": "web/src/ui/art/game-cards-poster-v1/shop-empty-v1.webp",
+  "prompt": "background-prompt.txt"
+}

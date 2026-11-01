@@ -288,6 +288,19 @@ export interface VersionInfo {
   rulesVersion: number;
 }
 
+/** 社交为主改版：社区里公开的宠物名录项（不含生活照与主人说，二者仍是收集奖励）。 */
+export interface CommunityPet {
+  petId: string;
+  name: string;
+  /** 按名录物种归一：猫、狗，其余为 pet。 */
+  species: 'cat' | 'dog' | 'pet';
+  owner: { userId: string; name: string } | null;
+  /** 有效爪印留言人数（不含主人自己）。 */
+  pawCount: number;
+  /** 关联这只宠物、仍在展示的动态数。 */
+  postCount: number;
+}
+
 export interface DailyManager {
   /** 北京时间日期 YYYY-MM-DD。 */
   date: string;

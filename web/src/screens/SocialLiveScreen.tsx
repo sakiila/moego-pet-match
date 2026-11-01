@@ -1,14 +1,21 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { socialApi, SocialApiError, type SocialSession, type PostPage } from '../api/social';
 import type { SocialState, SocialPost, SocialPerson } from '../social/model';
-import type { AchievementId } from '../api/types';
+import type { AchievementId, CommunityPet, DailyManager } from '../api/types';
 import type { SocialActions } from '../social/actions';
-import type { SocialPage } from '../components/social/SocialWall';
+import type { CommunityNav, SocialPage } from '../components/social/SocialWall';
 import { SocialHeader, SocialEmpty } from '../components/social/SocialChrome';
 import { StatusMessage } from '../components/StatusMessage/StatusMessage';
 import { SocialWallScreen } from './SocialWallScreen';
 import { useI18n } from '../i18n';
 import { PlayerProfileOverlay } from './PlayerProfileOverlay';
+import { StarPetCard } from '../components/StarPetCard/StarPetCard';
+import { PetStrip } from '../components/PetStrip/PetStrip';
+import { MeetPetCard } from '../components/MeetPetCard/MeetPetCard';
+import { avatarUrl, stickerUrl } from '../game/pets';
+import { meetSlot, pickMeetPets, stripPets } from '../social/community';
+import { CommunityPetPage } from './CommunityPetPage';
+import { CommunityPetsPage } from './CommunityPetsPage';
 import styles from '../components/social/Social.module.css';
 
 const initial = (): SocialState => ({
@@ -82,8 +89,11 @@ export function SocialLiveScreen({
   onTitles,
   onClockOut,
   equippedTitle,
+  community,
 }: {
   onHome: () => void;
+  /** 社交为主改版：动态列表成为社区首屏（今日来串门、全部毛孩子、认识一下）。 */
+  community?: { playerId: string; manager: DailyManager | null; onPlay: () => void };
   /** 进入后先在动态列表，再前进到该页（如首页菜单的「我的动态」）。 */
   start?: SocialPage;
   onTitles?: () => void;
@@ -92,6 +102,13 @@ export function SocialLiveScreen({
   equippedTitle?: AchievementId | null;
 }) {
   const { t } = useI18n();
+  const [communityPets, setCommunityPets] = useState<CommunityPet[] | null | 'failed'>(null);
+  const loadCommunityPets = useCallback(() => {
+    setCommunityPets(null);
+    socialApi.communityPets().then((r) => setCommunityPets(r.pets), () => setCommunityPets('failed'));
+  }, []);
+  const communityOn = !!community;
+  useEffect(() => { if (communityOn) loadCommunityPets(); }, [communityOn, loadCommunityPets]);
   const [state, setState] = useState<SocialState>(initial);
   const [profile, setProfile] = useState<SocialPerson | null>(null);
   const data = useRef(state);
@@ -339,10 +356,46 @@ export function SocialLiveScreen({
     }),
     [loadPosts, loadNotices, stableRead, update],
   );
+  const communityView = community && (() => {
+    const pets = Array.isArray(communityPets) ? communityPets : [];
+    const dateKey = community.manager?.date ?? new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Shanghai' }).format(new Date());
+    const star = pickMeetPets(pets, community.playerId, dateKey, [], 1)[0] ?? null;
+    const starOwner = star?.owner;
+    const meet = pickMeetPets(pets, community.playerId, dateKey, star ? [star.petId] : []);
+    return {
+      top: (nav: CommunityNav) => (
+        <>
+          {star && <StarPetCard name={star.name} stickerSrc={stickerUrl(star.petId, 512)}
+            owner={starOwner && { ...starOwner, avatarSrc: avatarUrl(starOwner.userId) }}
+            onOpen={() => nav.openPet(star.petId)} onGreet={() => nav.openPet(star.petId, 'paws')} />}
+          {communityPets === 'failed' ? (
+            <StatusMessage tone="error" text={t('community.pets_failed')} actionLabel={t('action.retry')} onAction={loadCommunityPets} />
+          ) : (
+            <PetStrip loading={communityPets === null} total={pets.length} onAll={nav.openPets} onOpen={(petId) => nav.openPet(petId)}
+              pets={stripPets(pets, dateKey, star?.petId ?? null).map((p) => ({ petId: p.petId, name: p.name, stickerSrc: stickerUrl(p.petId, 128) }))} />
+          )}
+        </>
+      ),
+      insertAfter: (index: number, nav: CommunityNav) => {
+        const slot = meetSlot(index, meet.length);
+        if (slot === null) return null;
+        const pet = meet[slot];
+        return <MeetPetCard name={pet.name} ownerName={pet.owner?.name} species={pet.species} stickerSrc={stickerUrl(pet.petId, 128)}
+          onOpen={() => nav.openPet(pet.petId)} onGreet={() => nav.openPet(pet.petId, 'paws')} />;
+      },
+      petPage: (petId: string, nav: CommunityNav, focus?: 'paws') => (
+        <CommunityPetPage key={petId} petId={petId} pet={pets.find((p) => p.petId === petId)} playerId={community.playerId}
+          focus={focus} nav={nav} onOwner={setProfile} onPlay={community.onPlay} />
+      ),
+      petsPage: (nav: CommunityNav) => <CommunityPetsPage pets={Array.isArray(communityPets) ? communityPets : null} onOpen={(petId) => nav.openPet(petId)} />,
+      petName: (petId: string) => pets.find((p) => p.petId === petId)?.name ?? (star?.petId === petId ? star.name : ''),
+    };
+  })();
   if (phase !== 'ready' || !session)
     return (
       <main className={styles.root}>
-        <SocialHeader title={t('social.title')} onHome={onHome} />
+        {/* 改版里加载中也按社区页头显示，不出现旧的动态墙标题与「回门店」。 */}
+        <SocialHeader title={t(community ? 'community.title' : 'social.title')} onHome={community ? undefined : onHome} prominent={!!community} />
         <SocialEmpty
           state={phase === 'loading' ? 'loading' : phase === 'disabled' ? 'empty' : 'error'}
           title={phase === 'disabled' ? t('social.disabled') : undefined}
@@ -382,6 +435,7 @@ export function SocialLiveScreen({
         onTitles={onTitles}
         onClockOut={onClockOut}
         browserHistory
+        community={communityView || undefined}
       />
       {profile && (
         <PlayerProfileOverlay

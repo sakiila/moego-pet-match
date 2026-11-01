@@ -5,6 +5,7 @@ import type { AchievementId, DailyManager, GameMode, PlayerView, RegisteredGame 
 import { AchievementOverlay } from '../screens/AchievementOverlay';
 import { ScreenTransition } from '../components/ScreenTransition/ScreenTransition';
 import { StatusMessage } from '../components/StatusMessage/StatusMessage';
+import { TabBar, type TabId } from '../components/TabBar/TabBar';
 import { PRESETS } from '../dev/presets';
 import { createGame, RULES_VERSION, type GameState, type GameSummary } from '../engine';
 import { petFromLineup, preloadPets, waitForLineup } from '../game/pets';
@@ -12,12 +13,21 @@ import { needsRefresh } from '../game/updateCheck';
 import { useI18n } from '../i18n';
 import { BoardScreen } from '../screens/BoardScreen';
 import { HomeScreen } from '../screens/HomeScreen';
+import { PlayerMenu } from '../components/PlayerMenu/PlayerMenu';
+import { SettingsDialog } from '../components/SettingsDialog/SettingsDialog';
+import { avatarUrl } from '../game/pets';
+import { PlayScreen } from '../screens/PlayScreen';
+import { RescueProgressProvider } from '../game/petRescue/RescueProgressProvider';
+import { BrandIdentityContext, BrandBackContext } from '../components/BrandHeader/BrandHeader';
 import { IdentityScreen } from '../screens/IdentityScreen';
 import { LeaderboardScreen } from '../screens/LeaderboardScreen';
 import { LiveReport } from '../screens/LiveReport';
 import { PetdexScreen } from '../screens/PetdexScreen';
 import { UploadScreen } from '../screens/UploadScreen';
 import { MyPetsScreen } from '../screens/MyPetsScreen';
+import { MyHomeScreen } from '../screens/MyHomeScreen';
+import type { SocialPage } from '../components/social/SocialWall';
+import { useHomeUnread } from '../game/useHomeUnread';
 import { InfoScreen } from '../screens/InfoScreen';
 import { PrepScreen } from '../screens/PrepScreen';
 import { TurnstileGate } from '../components/TurnstileGate/TurnstileGate';
@@ -28,6 +38,11 @@ import { GAME_VERSION } from './version';
 import { liveSubmitter } from '../game/live';
 import { COPYRIGHT, GITHUB_REPOSITORY_URL } from './project';
 
+/** 社交为主改版：底部三栏各自对应的局外页面；后续逐栏换成新页面。 */
+const TAB_ROUTES = { community: 'social', play: 'home', home: 'myHome' } as const;
+const tabOf = (name: string): TabId | null =>
+  (Object.keys(TAB_ROUTES) as TabId[]).find((tab) => TAB_ROUTES[tab] === name) ?? null;
+
 interface Session {
   registered: RegisteredGame;
   game: GameState;
@@ -35,14 +50,17 @@ interface Session {
 
 /** 页面加载时是否来自旧的 /moments 链接；只在加载时判断一次，收工后作废。 */
 let legacySocial = location.pathname === '/moments'
-  ? { start: new URLSearchParams(location.search).get('view') === 'mine' ? ('mine' as const) : undefined }
+  ? { start: new URLSearchParams(location.search).get('view') === 'mine' ? ({ name: 'mine' } as const) : undefined }
   : null;
 type Route =
   | { name: 'boot' }
   | { name: 'bootFailed' }
   | { name: 'identity'; query?: string }
   | { name: 'home' }
-  | { name: 'social'; start?: 'mine' }
+  | { name: 'social'; start?: SocialPage }
+  | { name: 'myHome' }
+  | { name: 'petRescue' }
+  | { name: 'salon' }
   | { name: 'leaderboard'; mode: GameMode }
   | { name: 'petdex' }
   | { name: 'upload' }
@@ -70,6 +88,8 @@ const demoSeed = import.meta.env.DEV && params.has('demo') ? Number(params.get('
 const demoPlay = Number(params.get('play')) || 0;
 const ReportShowcase = import.meta.env.DEV ? lazy(() => import('../dev/ReportShowcase').then((m) => ({ default: m.ReportShowcase }))) : null;
 const LiveSocial = lazy(() => import('../screens/SocialLiveScreen').then(m => ({ default:m.SocialLiveScreen })));
+const Salon = lazy(() => import('../screens/SalonScreen').then(m => ({ default: m.SalonScreen })));
+const PetRescue = lazy(() => import('../screens/PetRescueScreen').then(m => ({ default: m.PetRescueScreen })));
 
 export function App() {
   const { t } = useI18n();
@@ -80,7 +100,17 @@ export function App() {
   // 服务端已经换了版本（或规则版本不一致）：首页提示刷新；只提示，不打断对局与报告
   const [updateAvailable, setUpdateAvailable] = useState(false);
   const [showTitles, setShowTitles] = useState(false);
+  const [showSettings, setShowSettings] = useState(false);
   const [socialEnabled, setSocialEnabled] = useState(false);
+  // 社交为主改版开关（服务端按登录玩家判断）；开启时局外使用底部三栏，默认进入社区
+  const [community, setCommunity] = useState(false);
+  /** 改版是否已全员开放：登录前的信息说明也按改版规则展示。 */
+  const [communityAll, setCommunityAll] = useState(false);
+  /** 从社区切到其他栏时，先退掉动态墙压入的记录，退出后落到这里记下的栏。 */
+  const pendingTab = useRef<TabId | null>(null);
+  /** 最近停留的栏：从图鉴、上传、信息说明等全屏页返回时回到这里。 */
+  const lastTab = useRef<TabId>('community');
+  const homeUnread = useHomeUnread(community ? player?.userId ?? null : null, socialEnabled, route.name);
   const [clockOutFailed, setClockOutFailed] = useState(false);
   const clockOutPending = useRef(false);
   const closeTitles = useCallback(() => setShowTitles(false), []);
@@ -122,12 +152,18 @@ export function App() {
     try {
       const restored = await api.getPlayer(saved);
       setPlayer(restored);
+      const config = await socialApi.config().catch(() => ({ enabled: false, community: false, communityAll: false }));
+      setSocialEnabled(config.enabled);
+      setCommunity(!!config.community);
+      setCommunityAll(!!config.communityAll);
       if (import.meta.env.DEV && devReport) return void (await devJumpToReport(restored));
       // 旧的 /moments 链接：回到首页网址并补一条首页记录，之后与首页入口一致；重复执行不再多压记录。
-      if (legacySocial) {
-        if (location.pathname === '/moments') history.replaceState(null, '', '/');
-        if (history.state?.social !== 0) history.pushState({ social: 0 }, '');
-        setRoute({ name: 'social', start: legacySocial.start });
+      if (legacySocial || config.community) {
+        // 先把当前记录改写为本次加载的首页，再压社区根页：刷新后离开社区退一格也停在同一页面内，
+        // 不会退到刷新前的旧记录（那会整页重载、又回到社区）。
+        history.replaceState(null, '', location.pathname === '/moments' ? '/' : undefined);
+        history.pushState({ social: 0 }, '');
+        setRoute({ name: 'social', start: legacySocial?.start });
       } else {
         // 在动态墙里刷新会回到首页：清掉当前记录上的动态墙层级，避免被当成墙内页面。
         if (typeof history.state?.social === 'number') history.replaceState(null, '');
@@ -147,6 +183,7 @@ export function App() {
     const requireLogin = () => {
       prepAttempt.current++;
       setShowTitles(false);
+      setShowSettings(false);
       savePlayerId(null);
       setPlayer(null);
       setRoute({ name: 'identity' });
@@ -156,13 +193,17 @@ export function App() {
   }, []);
 
   useEffect(() => {
+    // 登录前（身份页的信息说明）也需要知道改版是否已全员开放；读取失败按未开放处理。
+    void socialApi.config().then((config) => setCommunityAll(!!config.communityAll), () => undefined);
+  }, []);
+  useEffect(() => {
     // 只在首次进入时校验记住的身份
     if (route.name === 'boot') void restore();
   }, []);
   useEffect(() => {
     if(route.name!=='home')return;
     let cancelled=false;
-    void socialApi.config().then(config=>{if(!cancelled)setSocialEnabled(config.enabled);}).catch(()=>{});
+    void socialApi.config().then(config=>{if(!cancelled){setSocialEnabled(config.enabled);setCommunity(!!config.community);setCommunityAll(!!config.communityAll);}}).catch(()=>{});
     return()=>{cancelled=true;};
   },[route.name]);
 
@@ -222,7 +263,7 @@ export function App() {
   }, []);
   useEffect(() => {
     // 报告页也需要店长（零服务评语与「店长说」）：开发验收直接跳到报告时还没经过首页
-    if (route.name === 'home' || route.name === 'report' || route.name === 'devReport') void refreshManager();
+    if (route.name === 'home' || route.name === 'social' || route.name === 'report' || route.name === 'devReport') void refreshManager();
   }, [route.name, refreshManager]);
 
   // 回门店时比对服务端版本：部署过新版本就提示刷新；读取失败当作没有更新
@@ -258,9 +299,10 @@ export function App() {
     prepAttempt.current++;
     setRoute({ name: 'home' });
   }, []);
+  const routeForTab = (tab: TabId): Route => (tab === 'community' ? { name: 'social' } : { name: TAB_ROUTES[tab] });
   const toPetdex = useCallback(() => setRoute({ name: 'petdex' }), []);
   /** 动态墙是页内页面：进入时压一条同网址的根记录，系统返回能逐级退回首页。 */
-  const openSocial = (start?: 'mine') => {
+  const openSocial = (start?: SocialPage) => {
     history.pushState({ social: 0 }, '');
     setRoute({ name: 'social', start });
   };
@@ -268,13 +310,37 @@ export function App() {
   const leaveSocial = () => {
     const depth = history.state?.social;
     if (typeof depth === 'number') history.go(-(depth + 1));
-    else setRoute({ name: 'home' });
+    else {
+      const target = pendingTab.current ?? 'play';
+      pendingTab.current = null;
+      setRoute(routeForTab(target));
+    }
+  };
+  /** 切栏：离开社区时走动态墙原有的返回流程，未发布草稿仍会先确认。 */
+  const selectTab = (tab: TabId) => {
+    const current = tabOf(route.name);
+    if (tab === current) return;
+    if (current === 'community') {
+      pendingTab.current = tab;
+      leaveSocial();
+    } else if (tab === 'community') openSocial();
+    else setRoute(routeForTab(tab));
+  };
+  /** 全屏子页的返回：改版开启时回到进入前所在的栏，否则回门店。 */
+  const backToTab = () => {
+    if (!community) return toHome();
+    if (lastTab.current === 'community') openSocial();
+    else setRoute(routeForTab(lastTab.current));
   };
   useEffect(() => {
     if (route.name !== 'social') return;
     // 动态墙自己先处理弹层与草稿拦截（可能重新压回记录），下一拍再看是否已退出根页。
     const exit = () => setTimeout(() => {
-      if (typeof history.state?.social !== 'number') setRoute((current) => (current.name === 'social' ? { name: 'home' } : current));
+      if (typeof history.state?.social !== 'number') {
+        const target = pendingTab.current ?? 'play';
+        pendingTab.current = null;
+        setRoute((current) => (current.name === 'social' ? routeForTab(target) : current));
+      }
     });
     window.addEventListener('popstate', exit);
     return () => window.removeEventListener('popstate', exit);
@@ -293,6 +359,7 @@ export function App() {
       await api.logout();
       legacySocial = null;
       setShowTitles(false);
+      setShowSettings(false);
       savePlayerId(null);
       setPlayer(null);
       setRoute({ name: 'identity' });
@@ -326,6 +393,15 @@ export function App() {
           />
         );
       case 'home':
+        if (player && community) return (
+          <PlayScreen
+            player={player}
+            updateAvailable={updateAvailable}
+            onRefresh={() => window.location.reload()}
+            onStart={(game) => { if (game.kind === 'pet-rescue') setRoute({ name: 'petRescue' }); else if (game.kind === 'salon') setRoute({ name: 'salon' }); else void toPrep(game.mode); }}
+            onLeaderboard={(mode) => setRoute({ name: 'leaderboard', mode })}
+          />
+        );
         return player ? (
           <HomeScreen
             player={player}
@@ -340,27 +416,51 @@ export function App() {
             onLeaderboard={() => setRoute({ name: 'leaderboard', mode: 'normal' })}
             onMyPets={() => setRoute({ name: 'myPets' })}
             onSocial={socialEnabled ? () => openSocial() : import.meta.env.DEV ? () => location.assign('/dev/social') : undefined}
-            onMyPosts={socialEnabled ? () => openSocial('mine') : undefined}
+            onMyPosts={socialEnabled ? () => openSocial({ name: 'mine' }) : undefined}
             onTitles={() => setShowTitles(true)}
             onInfo={(removal) => setRoute({ name: 'info', player: { userId: player.userId, name: player.name }, removal, back: 'home' })}
             onClockOut={() => void clockOut()}
             clockOutError={clockOutFailed ? t('auth.logout_failed') : undefined}
           />
         ) : null;
+      case 'salon':
+        return player ? <Suspense fallback={<main className={screen.screen} />}><Salon playerId={player.userId} onBack={backToTab} /></Suspense> : null;
+      case 'petRescue':
+        return player ? <Suspense fallback={<main className={screen.screen} />}><PetRescue playerId={player.userId} onBack={backToTab} /></Suspense> : null;
       case 'social':
         return player ? <Suspense fallback={<main className={screen.screen}/>}><LiveSocial onHome={leaveSocial}
-          start={route.start === 'mine' ? { name: 'mine' } : undefined}
+          start={route.start}
           onTitles={() => setShowTitles(true)} equippedTitle={player.equippedTitle ?? null}
-          onClockOut={() => void clockOut()}/></Suspense> : null;
+          onClockOut={() => void clockOut()}
+          community={community ? { playerId: player.userId, manager, onPlay: () => selectTab('play') } : undefined}/></Suspense> : null;
       case 'leaderboard':
         return player ? <LeaderboardScreen key={route.mode} player={player} initialMode={route.mode} onBack={toHome} onChallenge={(mode) => void toPrep(mode)} /> : null;
       case 'petdex':
         return player ? (
-          <PetdexScreen player={player} onBack={toHome} onOpenShop={() => void toPrep('normal')} onUpload={() => setRoute({ name: 'upload' })} />
+          <PetdexScreen player={player} onBack={backToTab} onOpenShop={() => void toPrep('normal')} onUpload={() => setRoute({ name: 'upload' })} />
+        ) : null;
+      case 'myHome':
+        return player ? (
+          <MyHomeScreen
+            player={player}
+            socialEnabled={socialEnabled}
+            version={GAME_VERSION}
+            repositoryUrl={GITHUB_REPOSITORY_URL}
+            copyright={COPYRIGHT}
+            onUpload={() => setRoute({ name: 'upload' })}
+            onAlbum={toPetdex}
+            onMyPosts={() => openSocial({ name: 'mine' })}
+            onOpenPost={(id) => openSocial({ name: 'post', id })}
+            onOpenShop={() => void toPrep('normal')}
+            onTitles={() => setShowTitles(true)}
+            onClockOut={() => void clockOut()}
+            clockOutError={clockOutFailed ? t('auth.logout_failed') : undefined}
+            onInfo={(removal) => setRoute({ name: 'info', player: { userId: player.userId, name: player.name }, removal, back: 'home' })}
+          />
         ) : null;
       case 'myPets':
         return player ? (
-          <MyPetsScreen player={player} onBack={toHome} onUpload={() => setRoute({ name: 'upload' })} onOpenShop={() => void toPrep('normal')} />
+          <MyPetsScreen player={player} onBack={backToTab} onUpload={() => setRoute({ name: 'upload' })} onOpenShop={() => void toPrep('normal')} />
         ) : null;
       case 'info':
         return (
@@ -368,11 +468,12 @@ export function App() {
             key={`${route.player?.userId}-${route.removal}`}
             player={route.player}
             openRemoval={route.removal}
-            onBack={() => setRoute(route.back === 'identity' ? { name: 'identity', query: route.query } : { name: 'home' })}
+            community={community || communityAll}
+            onBack={() => (route.back === 'identity' ? setRoute({ name: 'identity', query: route.query }) : backToTab())}
           />
         );
       case 'upload':
-        return player ? <UploadScreen player={player} onHome={toHome} onPlay={() => void toPrep('normal')} /> : null;
+        return player ? <UploadScreen player={player} onHome={backToTab} onPlay={() => void toPrep('normal')} /> : null;
       case 'prep':
         return (
           <PrepScreen
@@ -454,5 +555,17 @@ export function App() {
     }
   };
 
-  return <><ScreenTransition routeName={route.name}>{renderRoute()}</ScreenTransition>{showTitles && player && <AchievementOverlay key={player.userId} playerId={player.userId} onEquipped={onEquipped} onClose={closeTitles} />}</>;
+  const activeTab = community && player ? tabOf(route.name) : null;
+  if (activeTab) lastTab.current = activeTab;
+  return <RescueProgressProvider playerId={player?.userId}><BrandBackContext.Provider value={community ? { label: t('action.back'), icon: 'back' } : null}>
+    <BrandIdentityContext.Provider value={activeTab && player ? <PlayerMenu
+      name={player.name} userId={player.userId} avatarSrc={avatarUrl(player.userId)} equippedTitle={player.equippedTitle}
+      onTitles={() => setShowTitles(true)} onSettings={() => setShowSettings(true)} onClockOut={() => void clockOut()}
+      actions={socialEnabled ? [{ icon: 'paw-print', label: t('social.my_posts'), onClick: () => openSocial({ name: 'mine' }) }] : []}
+    /> : null}>
+      <ScreenTransition routeName={route.name}>{renderRoute()}</ScreenTransition>
+    </BrandIdentityContext.Provider></BrandBackContext.Provider>
+    {activeTab && <SettingsDialog open={showSettings} onClose={() => setShowSettings(false)} />}
+    {activeTab && <TabBar docked active={activeTab} onSelect={selectTab} unreadLabel={(count) => t('tabs.unread', { count })}
+      items={[{ id: 'community', label: t('tabs.community') }, { id: 'play', label: t('tabs.play') }, { id: 'home', label: t('tabs.home'), unread: homeUnread }]} />}{showTitles && player && <AchievementOverlay key={player.userId} playerId={player.userId} onEquipped={onEquipped} onClose={closeTitles} />}</RescueProgressProvider>;
 }

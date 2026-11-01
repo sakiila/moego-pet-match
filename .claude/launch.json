@@ -22,6 +22,36 @@
         "dev"
       ],
       "port": 8787
+    },
+    {
+      "name": "server-community",
+      "runtimeExecutable": "env",
+      "runtimeArgs": [
+        "PET_SOCIAL_ENABLED=true",
+        "PET_COMMUNITY_MODE=on",
+        "PET_SOCIAL_PUBLIC_ORIGIN=http://localhost:5180",
+        "npm",
+        "--prefix",
+        "server",
+        "run",
+        "dev"
+      ],
+      "port": 8787
+    },
+    {
+      "name": "server-social",
+      "runtimeExecutable": "env",
+      "runtimeArgs": [
+        "PET_SOCIAL_ENABLED=true",
+        "PET_SOCIAL_PUBLIC_ORIGIN=http://localhost:5180",
+        "PET_COMMUNITY_MODE=off",
+        "npm",
+        "--prefix",
+        "server",
+        "run",
+        "dev"
+      ],
+      "port": 8787
     }
   ]
 }

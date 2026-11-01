@@ -1,0 +1,49 @@
+.svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+  overflow: visible;
+}
+
+.svg circle {
+  fill: none;
+  stroke-linecap: round;
+}
+
+.track {
+  stroke: var(--salon-ring-track);
+  stroke-width: 4;
+}
+
+.patience {
+  stroke-width: 4;
+  transition: stroke 300ms;
+}
+
+.patience[data-mood='ok'] { stroke: var(--salon-patience-ok); }
+.patience[data-mood='mid'] { stroke: var(--salon-patience-mid); }
+.patience[data-mood='low'] { stroke: var(--salon-patience-low); }
+
+.progressTrack {
+  stroke: var(--card);
+  stroke-width: 7;
+}
+
+.zone {
+  stroke: var(--salon-perfect);
+  stroke-width: 7;
+  stroke-linecap: butt !important;
+  opacity: 0.55;
+}
+
+.progress {
+  stroke: var(--salon-hold-fill);
+  stroke-width: 7;
+}
+
+.progress[data-zone] {
+  stroke: var(--salon-perfect);
+}
+

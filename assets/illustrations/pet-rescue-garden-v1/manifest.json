@@ -1,0 +1,50 @@
+{
+  "version": "garden-v1",
+  "approved": "2026-10-30",
+  "generator": "Codex built-in image_gen; calm is the original Deedee sticker",
+  "derivative": "Proportional WebP export only; source pixels retained in masters",
+  "items": [
+    {
+      "id": "pet-calm",
+      "master": "masters/pet-calm.png",
+      "sha256": "a069040d272ebbc584ad13d1ba42cc7c58ba6d8f8aa90fdf78dba1fc4b33b20f",
+      "web": "web/mini-games/pet-rescue/assets/pet-calm.webp",
+      "webBytes": 37294
+    },
+    {
+      "id": "pet-scared",
+      "master": "masters/pet-scared.png",
+      "sha256": "737dbebdb61c371e2011318014c175716c05b048a447bd296b7c558b53a08c9f",
+      "web": "web/mini-games/pet-rescue/assets/pet-scared.webp",
+      "webBytes": 41470
+    },
+    {
+      "id": "pet-happy",
+      "master": "masters/pet-happy.png",
+      "sha256": "b7e15d66aedaa415543872258bfd1f89d7bc3ee3f63e6f58120709d81c6f4656",
+      "web": "web/mini-games/pet-rescue/assets/pet-happy.webp",
+      "webBytes": 36732
+    },
+    {
+      "id": "pet-stung",
+      "master": "masters/pet-stung.png",
+      "sha256": "c59cc24ed43e87434eb13794228f0813ca29919cc32d67d2e935107494e22320",
+      "web": "web/mini-games/pet-rescue/assets/pet-stung.webp",
+      "webBytes": 40834
+    },
+    {
+      "id": "bee",
+      "master": "masters/bee.png",
+      "sha256": "b0359fa6e2d5dd6e0ae6fcc96b9ea504e4247e95ba2dfeab7975594f4c06ec41",
+      "web": "web/mini-games/pet-rescue/assets/bee.webp",
+      "webBytes": 13682
+    },
+    {
+      "id": "hive",
+      "master": "masters/hive.png",
+      "sha256": "0b35993c8bc8bf896cb98f4096e4324aa839d9d3d8bc21da46bbced12f5cf918",
+      "web": "web/mini-games/pet-rescue/assets/hive.webp",
+      "webBytes": 14238
+    }
+  ]
+}

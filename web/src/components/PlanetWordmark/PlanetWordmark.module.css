@@ -1,0 +1,3 @@
+.hero, .compact { display: block; object-fit: contain; height: auto; }
+.hero { width: 100%; max-width: var(--planet-wordmark-hero-width); margin-inline: auto; }
+.compact { width: var(--planet-wordmark-compact-width); }

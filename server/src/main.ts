@@ -11,6 +11,7 @@ import { slackDirectory } from './services/slackDirectory.ts';
 import { slackAvatarFetcher } from './storage/slackAvatar.ts';
 import { syncSlackMembers } from './services/syncSlackMembers.ts';
 import { productionTurnstile } from './services/turnstile.ts';
+import { communityFromEnv } from './social/community.ts';
 
 const pool = createPool(config.databaseUrl);
 const gameSecurity = process.env.NODE_ENV === 'production' ? productionTurnstile(process.env) : undefined;
@@ -28,6 +29,7 @@ const app = buildApp({
   social: process.env.PET_SOCIAL_ENABLED === 'true' ? {
     publicOrigin: process.env.PET_SOCIAL_PUBLIC_ORIGIN ?? (process.env.NODE_ENV === 'production' ? 'https://star.baobo.me' : 'http://127.0.0.1:5180'),
     adminIds: (process.env.SLACK_ADMIN_MEMBER_ID ?? '').split(',').map(id => id.trim()).filter(Boolean),
+    community: communityFromEnv(process.env),
     sync: process.env.PET_SOCIAL_SLACK_SYNC_ENABLED === 'true' && process.env.SLACK_BOT_TOKEN ? {
       teamId: 'T011CF3CMJN', channelId: 'C0APZBRK49E', token: process.env.SLACK_BOT_TOKEN,
     } : undefined,

@@ -1,0 +1,78 @@
+.goal {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 36px;
+  padding: var(--space-1) var(--space-2);
+  border: 1px solid var(--color-brand-soft-edge);
+  border-radius: var(--radius-pill);
+  background: var(--card);
+}
+
+.label {
+  flex: none;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-bold);
+  white-space: nowrap;
+}
+
+.track {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  height: 12px;
+  border-radius: var(--radius-pill);
+  background: var(--panel);
+}
+
+.fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--salon-hold-fill);
+  transition: width 300ms ease-out;
+}
+
+.star {
+  position: absolute;
+  top: 50%;
+  width: 22px;
+  height: 22px;
+  background: var(--salon-star-off);
+  clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+  transform: translate(-50%, -50%);
+}
+
+.star[data-reached] {
+  background: var(--salon-perfect);
+  animation: star-in 500ms ease-out;
+}
+
+.combo {
+  flex: none;
+  padding: 2px var(--space-2);
+  border-radius: var(--radius-pill);
+  background: var(--salon-combo);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-display);
+  white-space: nowrap;
+  color: var(--card);
+  animation: bump 360ms ease-out;
+}
+
+@keyframes bump {
+  from { transform: scale(1.5) rotate(-6deg); }
+  to { transform: scale(1) rotate(0); }
+}
+
+@keyframes star-in {
+  from { transform: translate(-50%, -50%) scale(1.8) rotate(-30deg); }
+  to { transform: translate(-50%, -50%) scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .combo,
+  .star[data-reached] {
+    animation: none;
+  }
+}

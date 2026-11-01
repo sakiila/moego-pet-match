@@ -1,0 +1,17 @@
+{
+  "source": "assets/illustrations/salon-game-card-original-v1/salon-background-v1.png",
+  "method": "Codex built-in image_gen background extension, not pixel-identical crop",
+  "master": "salon-background-v2.png",
+  "masterSize": [
+    1448,
+    1086
+  ],
+  "sha256": "85a74dcf913aad33e07d971a934fae264c638db5fcdbc6fbf028fabe1a7b8246",
+  "web": "web/src/ui/art/game-cards-poster-v1/salon-v2.webp",
+  "webSize": [
+    1000,
+    750
+  ],
+  "webSha256": "e88b0b6fb18ed215b7ba6c5737709292a974fdfcb241ec651046ef2462383053",
+  "purpose": "Full-bleed salon illustration with live zh/en text overlaid"
+}

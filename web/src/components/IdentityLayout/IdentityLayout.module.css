@@ -1,0 +1,19 @@
+.root {
+  width: 100%; max-width: var(--planet-page-width); min-height: 100dvh; margin-inline: auto;
+  padding: var(--space-3) var(--space-4) max(var(--space-4), env(safe-area-inset-bottom));
+  color: var(--fg);
+}
+.scene { position: relative; isolation: isolate; padding-top: var(--space-5); }
+.background {
+  position: absolute; z-index: -1; pointer-events: none;
+  top: var(--planet-background-top); left: calc(-1 * var(--space-4));
+  width: calc(100% + var(--space-4) * 2); height: auto;
+}
+.brand { text-align: center; }
+.brand h1 { margin: 0; line-height: 0; }
+.brand p { margin: var(--space-3) 0 0; font-weight: var(--weight-bold); font-size: var(--text-md); color: var(--fg-muted); }
+.panel {
+  display: flex; flex-direction: column; gap: var(--space-3); position: relative;
+  margin-top: var(--planet-login-overlap); padding: var(--space-5) var(--space-4);
+  border-radius: var(--radius-lg); background: var(--color-paper); box-shadow: var(--planet-login-shadow);
+}

@@ -1,0 +1,17 @@
+{
+  "source": "assets/illustrations/salon-game-card-marley-v3/salon-background-v3.png",
+  "generator": "Codex built-in image_gen",
+  "change": "Remove left dog only; empty bath supports runtime pet sticker",
+  "foreground": "Same background reused as front foam with a feathered CSS alpha mask; original image and pet stickers are unchanged",
+  "petSource": "Published own pets from /api/my-pets; transparent stickers from /img/pets",
+  "images": [
+    {
+      "file": "assets/illustrations/salon-game-card-personalized-v4/background.png",
+      "sha256": "0b269d9efcc3144e0ab3016bd793a57eb4b53465c1304d2079bc46afdb222c9a"
+    },
+    {
+      "file": "web/src/ui/art/game-cards-poster-v1/salon-empty-v4.webp",
+      "sha256": "6be9c69fe6bc03d0dc498e9dbd396564a5a7f77876262f8fe8c594af1260f330"
+    }
+  ]
+}

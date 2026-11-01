@@ -42,7 +42,8 @@ export async function listCollection(pool: Pool, playerId: string): Promise<Coll
   return { total: pets.length, collected: pets.filter((p) => p.collected).length, pets, sheetOrder };
 }
 
-export async function petDetail(pool: Pool, petId: string, playerId: string): Promise<PetDetail | null> {
+/** open：社交为主改版开关内，主人与认识人数对所有人公开；主人说与照片仍是收集奖励。 */
+export async function petDetail(pool: Pool, petId: string, playerId: string, open = false): Promise<PetDetail | null> {
   const { rows } = await pool.query(
     `SELECT p.pet_id, p.name, p.status, p.owner_user_id, p.intro, p.owner_quote, p.photo_key, c.name AS owner_name,
             EXISTS (SELECT 1 FROM pet_match.collections col WHERE col.pet_id = p.pet_id AND col.player_id = $2) AS collected
@@ -55,16 +56,17 @@ export async function petDetail(pool: Pool, petId: string, playerId: string): Pr
   const listed = r.status === 'published';
   const own = r.owner_user_id === playerId;
   const visible = listed && (r.collected || own);
+  const known = visible || (listed && open);
   return {
     petId: r.pet_id,
     name: r.name,
     collected: r.collected,
     own,
-    owner: visible && r.owner_name ? { userId: r.owner_user_id, name: r.owner_name } : null,
+    owner: known && r.owner_name ? { userId: r.owner_user_id, name: r.owner_name } : null,
     quote: visible ? (r.owner_quote ?? r.intro ?? null) : null,
     hasPhoto: visible && !!r.photo_key,
     listed,
-    knownBy: visible ? await knownBy(pool, petId) : null,
+    knownBy: known ? await knownBy(pool, petId) : null,
   };
 }
 

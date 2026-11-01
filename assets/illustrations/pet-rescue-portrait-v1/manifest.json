@@ -1,0 +1,14 @@
+{
+  "asset": "garden-overlay.png",
+  "created": "2026-10-31",
+  "method": "Built-in Codex image_gen; new standalone decorative illustration, not extracted from the mockup",
+  "reference": "design/concepts/pet-rescue-portrait-open-v1.png",
+  "referenceRole": "Style inspiration for the selected portrait layout",
+  "source": "/Users/bob/.codex/generated_images/01a191ad-c560-7e13-bcc1-157bf3c534db/exec-bbeb1e92-a36b-48e8-82d2-577381eef394.png",
+  "prompt": "garden-overlay-prompt.txt",
+  "dimensions": [1047, 1503],
+  "format": "PNG RGBA8",
+  "transparentBackground": true,
+  "fullyTransparentPixelFraction": 0.7929082935688635,
+  "usage": "Noninteractive garden decoration around the existing drawing canvas; no ground, pet, hive, UI or physics objects"
+}

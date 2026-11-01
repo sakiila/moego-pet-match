@@ -1,3 +1,5 @@
+import type { SalonCloseResult, SalonDayReport, SalonProgress, SalonTicket, UpgradeLine } from './salon';
+import type { RescueCloudProgress, RescueProgress } from './rescue';
 import type { AchievementId, AchievementView, Faction, FactionState, PlayerLikesView, PlayerPet, PlayerProfileView, PawBookView, PawMessage, PawNotices, GameMove, LiveMoveResponse } from './types';
 import { isGalleryPath } from '../app/entryRoute';
 import type { CollectionView, ColleagueResult, DailyManager, DeletionRequestView, MyPet, PetDetail, GameMode, LeaderboardScope, LeaderboardView, PlayerView, QuizResult, RegisteredGame, ResultPayload, SettleResponse, VersionInfo } from './types';
@@ -15,7 +17,7 @@ export class ApiError extends Error {
   }
 }
 
-async function request<T>(path: string, init?: RequestInit): Promise<T> {
+async function request<T>(path: string, init?: RequestInit, notifyAuthFailure = true): Promise<T> {
   // Gallery renders fixtures; even GET identity/achievement endpoints can write progress.
   if (isGalleryPath(globalThis.location?.pathname ?? '')) throw new ApiError('invalid', 'gallery_preview');
   let res: Response;
@@ -30,7 +32,7 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
   if (res.status === 404) throw new ApiError('not_found', body.detail);
   if (res.status === 409) throw new ApiError('conflict', body.detail ?? body.error);
   if (res.status === 401 || (res.status === 403 && body.error === 'identity_mismatch')) {
-    if (body.error === 'login_required' || body.error === 'identity_mismatch') window.dispatchEvent(new Event('pet-match:login-required'));
+    if (notifyAuthFailure && (body.error === 'login_required' || body.error === 'identity_mismatch')) window.dispatchEvent(new Event('pet-match:login-required'));
     throw new ApiError('unauthorized', body.error);
   }
   if (res.status === 429) throw new ApiError('rate_limited', body.error);
@@ -102,7 +104,18 @@ function pawRequest<T>(path: string, init?: RequestInit): Promise<T> {
 
 const gameTokens = new Map<string, string>();
 
+function rescueRequest<T>(path: string, init?: RequestInit): Promise<T> {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 4_000);
+  // 后台存档由仍然活跃的账号队列处理失效会话，避免旧账号的迟到响应退出新账号。
+  return request<T>(path, { ...init, signal: controller.signal }, false).finally(() => clearTimeout(timer));
+}
+
 export const api = {
+  getRescueProgress: (playerId: string) => rescueRequest<RescueCloudProgress>(`/api/rescue/progress?playerId=${encodeURIComponent(playerId)}`),
+  saveRescueProgress: (playerId: string, progress: RescueProgress) => rescueRequest<RescueCloudProgress>('/api/rescue/progress', {
+    method: 'POST', body: JSON.stringify({ playerId, progress }),
+  }),
   getGameSecurity: () => request<{ enabled: boolean; siteKey?: string }>('/api/game-security'),
   startGame: async (gameId: string, playerId: string, turnstileToken: string, playToken: string) => {
     const result = await request<{ startedAt: string }>(`/api/games/${encodeURIComponent(gameId)}/start`, {
@@ -157,6 +170,12 @@ export const api = {
   getFaction: (playerId: string) => request<FactionState>(`/api/faction?playerId=${encodeURIComponent(playerId)}`),
   joinFaction: (playerId: string, faction: Faction) =>
     request<FactionState>('/api/faction/join', { method: 'POST', body: JSON.stringify({ playerId, faction }) }),
+  getSalon: (playerId: string) => request<SalonProgress>(`/api/salon?playerId=${encodeURIComponent(playerId)}`),
+  openSalonDay: (playerId: string) => request<SalonTicket>('/api/salon/days', { method: 'POST', body: JSON.stringify({ playerId }) }),
+  closeSalonDay: (playerId: string, dayId: string, report: SalonDayReport) =>
+    request<SalonCloseResult>(`/api/salon/days/${encodeURIComponent(dayId)}/close`, { method: 'POST', body: JSON.stringify({ playerId, ...report }) }),
+  buySalonUpgrade: (playerId: string, line: UpgradeLine) =>
+    request<SalonProgress>('/api/salon/upgrades', { method: 'POST', body: JSON.stringify({ playerId, line }) }),
   getVersion: () => request<VersionInfo>('/api/version'),
   getMyPets: (playerId: string) => request<{ pets: MyPet[] }>(`/api/my-pets?playerId=${encodeURIComponent(playerId)}`).then((r) => r.pets),
   getDeletionRequests: (playerId: string) =>

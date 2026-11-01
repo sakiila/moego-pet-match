@@ -1,0 +1,14 @@
+Use case: ui-mockup.
+Create ONE polished portrait mobile community-page design preview, logical viewport 390 × 844, sharp readable Chinese typography, no device frame, no side-by-side variations, no commentary outside the UI.
+Input 1 is the existing community design reference. Input 2 is the CURRENT 毛孩子星球 brand wordmark; use it small at the top left in place of the old MoeGo logo. Retain the original community visual language, whitespace, orange accent, charcoal type, friendly pet sticker aesthetic, and bottom tabs.
+The requested change is ONLY the featured pet card, redesigned as a lighter social introduction called 今日来串门. Keep the community title, post button, pet-directory strip, real cat-photo feed post, and Community / Play / My Home navigation around it so we can assess context. The card is NOT a game banner or award.
+Featured card layout, implement faithfully:
+- A compact white card with a thin pale-peach border, rounded corners, NO orange gradient, NO crown, NO celebratory stars, NO giant display heading, NO speech bubble.
+- At 390 logical pixels, card has roughly 12px padding and about 170–185px height, narrower visual weight than the old hero.
+- Top row: same adorable white Deedee dog sticker from input 1, only about 96px square, on the left. On the right a restrained muted-gray small label 今日来串门, below it Deedee in 20px bold charcoal, then a small orange E avatar with Erika 家 in muted gray, then a discreet 看看主页 › link.
+- Bottom row: left aligned subtle gray invitation 来留个爪印，认识一下吧, which can wrap gracefully; right aligned rounded orange-outline button 打个招呼. This is the primary interaction. Both rows comfortably spaced. No extra counters, badges, invented pet biography, invented quotes, fabricated activity.
+- Exact displayed text on this card: 今日来串门 / Deedee / Erika 家 / 看看主页 / 来留个爪印，认识一下吧 / 打个招呼.
+- Absolutely remove 你负责排班，我负责可爱 and all references to scheduling, shifts, store managers, awards, game scores.
+Below the card show the existing 全部毛孩子 row with 82 只 and circular pet stickers, followed by Bob's authentic-looking photo post: 今天也在认真晒太阳。 with a relaxed tabby cat in sunlight, small 毛肚 pet tag and the existing reaction row. Keep this photo post visually important; make enough of it visible in the viewport to show the page is a community feed. Bottom fixed tabs exactly 社区 / 一起玩 / 我家 using the reference style, 社区 selected orange.
+Top header: use supplied current wordmark at a small legible size, 中 / EN and orange B avatar on right; below it 社区 and orange + 发布 button. Keep this header compact, do not let branding dominate.
+Color palette white/light warm paper, #f96b1c orange, #111820 dark charcoal, muted warm gray. High-fidelity UI design preview; no additional redesign beyond the featured card and updating the supplied brand. Clear real Chinese characters, subtle borders, no excessive shadows, no new decorative illustrations.
