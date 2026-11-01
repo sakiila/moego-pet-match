@@ -18,6 +18,7 @@ COPY server/package.json server/package-lock.json ./
 RUN npm ci --no-audit --no-fund
 COPY server/ ./
 COPY web/src /app/web/src
+COPY web/mini-games/pet-rescue/config.json /app/web/mini-games/pet-rescue/config.json
 RUN npm run bundle
 
 # ---------- 运行 ----------
