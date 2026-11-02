@@ -308,14 +308,14 @@ export class RescueWorld {
 
   step() {
     if (this.phase !== 'defend') return;
-    const { Body, Engine, Query } = this.M;
+    const { Body, Engine } = this.M;
     const stroke = this.transformedStroke();
     if (this.tick++ % 10 === 0 || !this.flow) this.buildFlow(stroke);
     if (this.elapsed >= this.spawnAt && this.bees.length < 12) {
       this.level.hives.forEach((h, i) => this.spawnBee(h, i));
       this.spawnAt += 520;
     }
-    let near = false, exposed = false;
+    let near = false, close = false;
     this.bees.forEach((bee, i) => {
       const velocity = this.beeVelocity(bee, i, stroke);
       Body.applyForce(bee, bee.position, { x: (velocity.x - bee.velocity.x) * bee.mass * .0005,
@@ -324,9 +324,9 @@ export class RescueWorld {
       if (v > 3.1) Body.setVelocity(bee, { x: bee.velocity.x / v * 3.1, y: bee.velocity.y / v * 3.1 });
       const distance = Math.hypot(bee.position.x - this.pet.position.x, bee.position.y - this.pet.position.y);
       if (distance < 125) near = true;
-      if (distance < 110 && !Query.ray([...(this.barrier ? [this.barrier] : []), ...this.platformBodies], bee.position, this.pet.position, 11).length) exposed = true;
+      if (distance < 110) close = true;
     });
-    if (exposed) this.emotionHold = 24;
+    if (close) this.emotionHold = 24;
     else this.emotionHold = Math.max(0, this.emotionHold - 1);
     this.emotion = this.emotionHold > 0 ? 'scared' : near ? 'alert' : 'calm';
     Engine.update(this.engine, STEP);

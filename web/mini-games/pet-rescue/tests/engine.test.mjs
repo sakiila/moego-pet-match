@@ -189,11 +189,12 @@ test('slope drawing exclusion matches the rotated physical terrain', () => {
   assert.ok(fixture.slice(1).every((p, i) => canDrawSegment(fixture[i], p, world.level)));
 });
 
-test('fixed roof shielding keeps a nearby bee from falsely triggering fear', () => {
+test('a nearby bee triggers fear even behind a fixed roof', () => {
   const world = new RescueWorld(Matter); world.reset(3); draw(world, SOLUTIONS[3][0]);
   world.spawnAt = Infinity; world.spawnBee(world.level.hives[0], 0);
   Matter.Body.setPosition(world.bees[0], { x: 156, y: 350 }); world.step();
-  assert.equal(world.emotion, 'alert');
+  assert.equal(world.emotion, 'scared');
+  assert.equal(world.phase, 'defend');
 });
 
 test('hook attachment requires contact and is removed cleanly on retry', () => {
@@ -249,4 +250,23 @@ test('bees can enter the open bottom of a hanging shelter before defense ends', 
   assert.equal(state.phase, 'lose');
   assert.equal(state.reason, 'bee');
   assert.ok(state.elapsed < DURATION);
+});
+
+test('a bee outside the drawn barrier triggers fear without stinging through it', () => {
+  const world = new RescueWorld(Matter); draw(world, dome(world.level));
+  world.spawnAt = Infinity; world.spawnBee(world.level.hives[0], 0);
+  const bee = world.bees[0];
+  Matter.Body.setPosition(bee, { x: 285, y: 430 });
+  assert.ok(Matter.Query.ray([world.barrier], bee.position, world.pet.position, 11).length);
+  world.step();
+  assert.equal(world.emotion, 'scared');
+  assert.equal(world.phase, 'defend');
+  assert.equal(world.reason, null);
+  for (let i = 0; i < 23; i++) {
+    Matter.Body.setPosition(bee, { x: 330, y: 170 });
+    world.step();
+  }
+  assert.equal(world.emotion, 'scared', 'fear briefly lingers after bees move away');
+  Matter.Body.setPosition(bee, { x: 330, y: 170 }); world.step();
+  assert.equal(world.emotion, 'calm');
 });
