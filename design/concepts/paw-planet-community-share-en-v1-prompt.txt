@@ -1,0 +1,16 @@
+Use case: text-localization.
+Edit the supplied Chinese brand poster (image 1) into an ENGLISH version. Preserve the entire unified pet neighborhood illustration, exact four foreground pets and poses, little grooming shop in background, trees, houses, flowers, lighting, colors, composition and portrait 4:5 dimensions. This is an overall pet community brand invitation, not a new-games announcement. No feature panels or game titles.
+
+Image 2 is the approved English Paw Planet wordmark artwork: use its orange planet-paw symbol and black rounded “Paw Planet” lettering faithfully, including readable double-storey a and small orange star above the a/n gap. Replace the Chinese 毛孩子星球 wordmark with this English brand, adjust scale to the same centered region without crowding. Keep the original top corporate MoeGo logo from image 1 unchanged, preserve its complete dog-head/check and lettering exactly. Do not redesign either brand.
+
+Replace all Chinese text with these exact English strings:
+Main headline first line charcoal: “Share your pets.”
+Main headline second line orange: “Play together.”
+Use large friendly bold rounded typography, clear spacing and strong hierarchy in same headline area, tasteful orange underline.
+Under the bottom speech-bubble paw icon: “Community”
+Under the gamepad paw icon: “Play”
+Under the heart house icon: “My Home”
+Bottom orange invitation: “Come say hi!”
+Bottom URL unchanged exactly: “star.baobo.me”
+
+Keep icons and cream bottom ribbon unchanged, adapt text sizes so Community fits naturally with generous whitespace. Remove all Chinese lettering. No additional text, no new badges, no game-update announcement. The small background shop chalkboard should contain only decorative paw art without illegible pseudo-text. Deliver the completed English poster with crisp correctly spelled lettering and otherwise unchanged artwork.
